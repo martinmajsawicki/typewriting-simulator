@@ -31,6 +31,8 @@ const WYMIARY = { rozmiar: 28, lh: 48, margines: 110, gora: 106, dol: 106, odste
 const BLOKADA_POWROTU = 480; // ms, przez które przy ręcznym powrocie karetki nie da się pisać
 const ZAPIS_PO = 1200;          // ms ciszy, po których tekst zapisuje się sam
 
+// Pole „fala” mówi, jak nierówno znaki stoją w wierszu: 1 to pełna nierówność maszyny, 0 to równy wiersz.
+// Krój bez tego pola dostaje 1.
 const CZCIONKI = {
   // krój odwzorowujący czcionki Olivetti Lettera 22; jest węższy od Couriera, więc pismo wychodzi większe.
   // Jego pliku nie ma w repozytorium (licencja tylko do użytku osobistego), więc pole „dodawany” sprawia,
@@ -42,16 +44,18 @@ const CZCIONKI = {
   // krój z odbitek maszynopisu z 1952 roku; trzy pliki to trzy odbicia każdego znaku, a wybiera je odmiana znaku
   // w styl.css. Krój ma wszystkie znaki z klawiatury i polskie litery, więc nie korzysta ze znaków innej czcionki.
   coslinum: {
-    rodzina: '"Coslinum 52", Courier, monospace', grubosc: 400, interlinia: 1.45,
+    // odbicia znaków są nierówne same z siebie, więc linia pisma faluje słabiej niż w krojach z jednym rysunkiem znaku
+    rodzina: '"Coslinum 52", Courier, monospace', grubosc: 400, interlinia: 1.45, fala: 0.6,
     pliki: ['"Coslinum 52"', '"Coslinum 52 B"', '"Coslinum 52 C"'],
   },
   // krój Special Elite (Astigmatic, licencja Apache 2.0), wzorowany na czcionkach maszyn Smith Corona i Remington.
   // Jego znaki mają różną szerokość; na kartce każdy stoi na środku swojego pola, a pole ma szerokość litery M.
   // Pismo wychodzi przez to mniejsze, więc wiersz dostaje większą interlinię, żeby miał tę samą wysokość co przy innych krojach.
   'special-elite': { rodzina: '"Special Elite", Courier, monospace', grubosc: 400, interlinia: 2.08, pliki: ['"Special Elite"'] },
-  courier: { rodzina: 'Courier, "Courier New", monospace', grubosc: 400 },
-  'courier-new': { rodzina: '"Courier New", Courier, monospace', grubosc: 700 },
-  'pt-mono': { rodzina: '"PT Mono", Courier, monospace', grubosc: 400 },
+  // czcionki systemu są współczesne i nie naśladują odbitki, więc piszą w równym wierszu
+  courier: { rodzina: 'Courier, "Courier New", monospace', grubosc: 400, fala: 0 },
+  'courier-new': { rodzina: '"Courier New", Courier, monospace', grubosc: 700, fala: 0 },
+  'pt-mono': { rodzina: '"PT Mono", Courier, monospace', grubosc: 400, fala: 0 },
 };
 // Pismo świeżo postawionej aplikacji: własny krój, którego pliki należą do repozytorium.
 const DOMYSLNA_CZCIONKA = 'coslinum';
@@ -409,6 +413,7 @@ function wymiaruj() {
   r.setProperty('--odstep', `${WYMIARY.odstep}px`);
   r.setProperty('--wierszy', WIERSZY_NA_STRONIE);
   r.setProperty('--grubosc', c.grubosc);
+  r.setProperty('--fala', c.fala ?? 1);
   r.setProperty('--linia', `${WYMIARY.linia}px`);
   r.setProperty('--walek', `${walek}px`);
   r.setProperty('--kolumny', KOLUMNY);

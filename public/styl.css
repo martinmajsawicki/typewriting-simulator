@@ -20,6 +20,7 @@
   --odstep: 26px;             /* przerwa między kartkami */
   --wierszy: 30;              /* ile wierszy mieści kartka */
   --grubosc: 400;             /* grubość pisma */
+  --fala: 1;                  /* nierówność linii pisma: 1 to pełna, 0 to równy wiersz; ustawia ją krój w app.js */
   --linia: 80vh;              /* wysokość, na której maszyna pisze: tuż nad wałkiem */
   --pasek: #d6cdbd;
   /* Obudowa maszyny: kolory zmierzone na zdjęciach Olivetti Lettera 22 (public/look/ZRODLO.md).
@@ -425,10 +426,10 @@ body.bez-numerow .numer { display: none; }
 /* jeden odbity znak; odmiany v0-v5 dają nierówny tusz i nierówną linię pisma */
 .z { display: inline-block; width: var(--ch); text-align: center; position: relative; }
 .v1 { opacity: .86; }
-.v2 { transform: translateY(.035em); }
-.v3 { opacity: .93; transform: translateY(-.03em); }
-.v4 { opacity: .8; transform: translateY(.015em) rotate(.6deg); }
-.v5 { transform: translateY(-.015em) rotate(-.5deg); }
+.v2 { transform: translateY(calc(.035em * var(--fala))); }
+.v3 { opacity: .93; transform: translateY(calc(-.03em * var(--fala))); }
+.v4 { opacity: .8; transform: translateY(calc(.015em * var(--fala))) rotate(calc(.6deg * var(--fala))); }
+.v5 { transform: translateY(calc(-.015em * var(--fala))) rotate(calc(-.5deg * var(--fala))); }
 /* Coslinum 52 ma trzy odbicia każdego znaku: odmiana znaku wybiera jedno z nich, więc takie same litery
    obok siebie zwykle się różnią. Nazwę kroju ustawia na body funkcja wymiaruj() w app.js. */
 body[data-kroj="coslinum"] :is(.z.v1, .z.v4) { font-family: "Coslinum 52 B", var(--pismo); }

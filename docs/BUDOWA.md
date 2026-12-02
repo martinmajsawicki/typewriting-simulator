@@ -48,7 +48,7 @@ Serwer uruchomiony z ikony zapisuje swój dziennik w `~/Library/Logs/Typewriting
 
 - **Układ kartki.** Stałe na początku `public/js/app.js` ustawiają szerokość wiersza, kolumnę dzwonka i liczbę wierszy na kartce, a tabela `UKLAD` proporcje kartki, marginesów, pisma i wałka.
 - **Druk.** Wymiary wydruku ustawia tabela `DRUK` na początku `public/js/app.js`.
-- **Kroje.** Listę krojów ustawia obiekt `CZCIONKI` na początku `public/js/app.js`. Dodawanie kroju opisuje [`KROJE.md`](KROJE.md).
+- **Kroje.** Listę krojów ustawia obiekt `CZCIONKI` na początku `public/js/app.js`. Pole `fala` każdego kroju mówi, jak nierówno znaki stoją w wierszu: 1 to pełna nierówność maszyny, 0 to równy wiersz. Dodawanie kroju opisuje [`KROJE.md`](KROJE.md).
 - **Dźwięk.** Proporcje głośności między dźwiękami ustawia tabela `GLOSNOSCI` na początku `public/js/dzwiek.js`.
 - **Foldery pomijane przy szukaniu.** Serwer pomija foldery techniczne, takie jak `node_modules`. Własne nazwy dopisuje się w polu `"skipped"` w `config.json`, na przykład `"skipped": ["archiwum"]`.
 - **Napisy.** Nowy napis dopisuje się w `public/js/slownik.js` od razu w obu językach, czego pilnuje próba słownika.
