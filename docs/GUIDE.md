@@ -48,7 +48,7 @@ An empty line always separates paragraphs.
 
 ## Where your texts live
 
-A text is created in the project folder you are working in. Any folder inside the root folder can be a project folder; it is set by the `root` key in `konfiguracja.json`. Texts that belong to no project go to the drawer, the folder set by the `folderTekstow` key.
+A text is created in the project folder you are working in. Any folder inside the root folder can be a project folder; it is set by the `root` key in `config.json`. Texts that belong to no project go to the drawer, the folder set by the `textsFolder` key.
 
 - **The folder stays until you change it.** A new sheet is created in the same folder as the previous one. When the app starts, it returns to the text you wrote last, together with its folder.
 - **Choosing a folder.** The button with the folder name in the bar opens a search field. Type a fragment of the name, pick with the arrow keys and confirm with Enter. Before you type anything, the list shows the folders used recently.
@@ -96,4 +96,4 @@ The header and footer with the date and the page address are added by the browse
 - **A command in the terminal**, on any system: `node server.js --window`.
 - **Straight into a chosen folder:** `node server.js --window --folder ~/Documents/some-topic` opens a clean sheet in that folder.
 
-The browser is set by the `przegladarka` key in `konfiguracja.json`. The value `"Safari"` (or the name of another program) opens the app in that program, an empty value opens the system default browser, and `"chrome-okno"` opens a separate Chrome window without toolbars. In Safari, *Add to Dock* in the *File* menu gives the app its own window with an icon in the Dock.
+The browser is set by the `browser` key in `config.json`. The value `"Safari"` (or the name of another program) opens the app in that program, an empty value opens the system default browser, and `"chrome-window"` opens a separate Chrome window without toolbars. In Safari, *Add to Dock* in the *File* menu gives the app its own window with an icon in the Dock.

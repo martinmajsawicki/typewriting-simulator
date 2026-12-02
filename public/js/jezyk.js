@@ -1,11 +1,13 @@
-// Język strony. Wybór idzie w tej kolejności: dopisek ?jezyk=pl albo ?jezyk=en w adresie
+// Język strony. Wybór idzie w tej kolejności: dopisek ?lang=pl albo ?lang=en w adresie
 // (do prób i zrzutów ekranu), ustawienie z panelu, a bez nich język przeglądarki: polski,
 // gdy przeglądarka jest ustawiona na polski, w każdym innym wypadku angielski.
 
 import { JEZYKI, napis, maNapis, ileSlow, ileZnakow, czasCzytania } from './slownik.js';
 
 // Dopisek z adresu jest czytany raz, bo uruchomienie z folderem czyści potem adres strony.
-const Z_ADRESU = new URLSearchParams(location.search).get('jezyk');
+// dawna nazwa dopisku, ?jezyk=, działa nadal
+const ADRES = new URLSearchParams(location.search);
+const Z_ADRESU = ADRES.get('lang') || ADRES.get('jezyk');
 let jezyk = 'pl';
 
 export { maNapis };

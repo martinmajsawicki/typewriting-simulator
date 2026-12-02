@@ -48,7 +48,7 @@ Pusty wiersz zawsze rozdziela akapity.
 
 ## Gdzie leżą teksty
 
-Tekst powstaje w folderze projektu, nad którym akurat pracujesz. Folderem projektu może być każdy folder wewnątrz folderu głównego, wskazanego polem `root` w pliku `konfiguracja.json`. Teksty bez projektu trafiają do szuflady, czyli do folderu z pola `folderTekstow`.
+Tekst powstaje w folderze projektu, nad którym akurat pracujesz. Folderem projektu może być każdy folder wewnątrz folderu głównego, wskazanego polem `root` w pliku `config.json`. Teksty bez projektu trafiają do szuflady, czyli do folderu z pola `textsFolder`.
 
 - **Folder trzyma się, dopóki go nie zmienisz.** Nowa kartka powstaje w tym samym folderze co poprzednia. Aplikacja po starcie wraca do ostatnio pisanego tekstu razem z jego folderem.
 - **Wybór folderu.** Przycisk z nazwą folderu w pasku otwiera pole szukania. Wystarczy wpisać fragment nazwy, na przykład „blog” albo „ksiazka” (bez polskich znaków też działa), wybrać strzałkami i zatwierdzić Enterem. Przed wpisaniem czegokolwiek lista pokazuje ostatnio używane foldery.
@@ -96,4 +96,4 @@ Nagłówek i stopkę z datą i adresem strony dodaje przeglądarka. Wyłącza si
 - **Polecenie w terminalu**, na każdym systemie: `node server.js --window`.
 - **Od razu w wybranym folderze:** `node server.js --window --folder ~/Documents/jakis-temat` otwiera czystą kartkę w podanym folderze.
 
-Przeglądarkę wskazuje pole `przegladarka` w pliku `konfiguracja.json`. Wartość `"Safari"` (albo nazwa innego programu) otwiera aplikację w tym programie, pusta wartość otwiera domyślną przeglądarkę systemu, a `"chrome-okno"` otwiera osobne okno Chrome bez pasków. W Safari własne okno z ikoną w Docku daje polecenie „Dodaj do Docka” z menu „Plik”.
+Przeglądarkę wskazuje pole `browser` w pliku `config.json`. Wartość `"Safari"` (albo nazwa innego programu) otwiera aplikację w tym programie, pusta wartość otwiera domyślną przeglądarkę systemu, a `"chrome-window"` otwiera osobne okno Chrome bez pasków. W Safari własne okno z ikoną w Docku daje polecenie „Dodaj do Docka” z menu „Plik”.

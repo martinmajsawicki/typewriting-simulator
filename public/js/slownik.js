@@ -269,7 +269,7 @@ export const NAPISY = {
     'Na porcie {port} działa starsza wersja aplikacji. Zatrzymaj ją (Ctrl+C w jej oknie terminala) i uruchom ponownie.',
     'An older version of the app is running on port {port}. Stop it (Ctrl+C in its terminal window) and start again.',
   ],
-  'konsola.port-zajety': ['Port {port} jest zajęty przez inny program. Zmień "port" w konfiguracja.json.', 'Port {port} is used by another program. Change "port" in konfiguracja.json.'],
+  'konsola.port-zajety': ['Port {port} jest zajęty przez inny program. Zmień "port" w config.json.', 'Port {port} is used by another program. Change "port" in config.json.'],
   'konsola.korzen-zmieniony': [
     'Folder główny zmienił się z {stary} na {nowy}, więc spis tekstów zaczyna się od nowa.',
     'The root folder changed from {stary} to {nowy}, so the list of texts starts from scratch.',

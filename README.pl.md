@@ -55,7 +55,7 @@ README.pl.md. Sprawdź, czy jest Node.js w wersji 18 lub nowszej, pobierz
 repozytorium, uruchom „node server.js --window” i potwierdź, że strona
 http://localhost:4750 pokazuje kartkę. Na macOS zbuduj też ikonę poleceniem
 tools/zbuduj-aplikacje.sh. Potem zapytaj mnie, w jakim folderze trzymam
-swoje teksty, i wpisz go do pliku konfiguracja.json. Na koniec powiedz mi,
+swoje teksty, i wpisz go do pliku config.json. Na koniec powiedz mi,
 jak uruchomić aplikację następnym razem.
 ```
 
@@ -69,11 +69,11 @@ Powstaje `~/Applications/Typewriting Simulator.app` z własną ikoną. Otwiera s
 
 ### Własne foldery
 
-Bez ustawień aplikacja niczego nie zakłada poza własnym folderem. Żeby pisać do swoich folderów zamiast do `texts/`, skopiuj `konfiguracja.przyklad.json` pod nazwą `konfiguracja.json` i wpisz własne ścieżki. Ścieżka może być pełna, liczona od folderu aplikacji albo zaczynać się od `~/`, czyli od folderu domowego.
+Bez ustawień aplikacja niczego nie zakłada poza własnym folderem. Żeby pisać do swoich folderów zamiast do `texts/`, skopiuj `config.example.json` pod nazwą `config.json` i wpisz własne ścieżki. Ścieżka może być pełna, liczona od folderu aplikacji albo zaczynać się od `~/`, czyli od folderu domowego.
 
 - `root` to folder główny, wewnątrz którego wybierasz foldery projektów, na przykład `~/Documents`. Poza nim aplikacja niczego nie zapisuje.
-- `folderTekstow` to szuflada na teksty bez projektu. Musi leżeć w folderze głównym.
-- `przegladarka` to program, w którym otwiera się aplikacja, na przykład `"Safari"`. Pusta wartość oznacza domyślną przeglądarkę systemu.
+- `textsFolder` to szuflada na teksty bez projektu. Musi leżeć w folderze głównym.
+- `browser` to program, w którym otwiera się aplikacja, na przykład `"Safari"`. Pusta wartość oznacza domyślną przeglądarkę systemu.
 - `port` to port serwera lokalnego.
 
 ## Pierwsza kartka

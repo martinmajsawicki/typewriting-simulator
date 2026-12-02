@@ -43,7 +43,7 @@ TEKST
   sleep 1.5
   "$CHROME" --headless=new --disable-gpu --no-first-run --no-default-browser-check --hide-scrollbars \
     --user-data-dir="$T/chrome" --window-size=1470,680 --force-device-scale-factor=2 \
-    --virtual-time-budget=20000 --run-all-compositor-stages-before-draw --screenshot="$T/zrzut.png" "http://localhost:4756/?jezyk=$JEZYK#$DOPISEK" > "$T/chrome.log" 2>&1 || true
+    --virtual-time-budget=20000 --run-all-compositor-stages-before-draw --screenshot="$T/zrzut.png" "http://localhost:4756/?lang=$JEZYK#$DOPISEK" > "$T/chrome.log" 2>&1 || true
   kill $SERWER 2>/dev/null || true
   wait $SERWER 2>/dev/null || true
   # zapis jako JPEG (sips jest częścią macOS)

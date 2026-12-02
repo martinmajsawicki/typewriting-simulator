@@ -1,7 +1,9 @@
 # Pamięć aplikacji: zawiera nazwy prywatnych folderów i tytuły tekstów.
 stan.json
 
-# Ustawienia osobiste (wzór: konfiguracja.przyklad.json) i domyślny folder na teksty.
+# Ustawienia osobiste (wzór: config.example.json) i domyślny folder na teksty.
+# konfiguracja.json to dawna nazwa tego samego pliku.
+config.json
 konfiguracja.json
 texts/
 

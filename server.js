@@ -20,22 +20,30 @@ const KAT = path.dirname(fileURLToPath(import.meta.url));
 const arg = (...nazwy) => { for (const n of nazwy) { const i = process.argv.indexOf(n); if (i > -1) return process.argv[i + 1]; } return undefined; };
 const flaga = (...nazwy) => nazwy.some((n) => process.argv.includes(n));
 
-// Ustawienia osobiste leżą w konfiguracja.json (wzór: konfiguracja.przyklad.json). Bez tego
-// pliku aplikacja pisze do folderu texts/ obok kodu i niczego nie zakłada poza własnym folderem.
+// Ustawienia osobiste leżą w config.json (wzór: config.example.json). Bez tego pliku aplikacja
+// pisze do folderu texts/ obok kodu i niczego nie zakłada poza własnym folderem. Plik i jego pola
+// mają nazwy angielskie; dawna nazwa pliku (konfiguracja.json) i dawne polskie nazwy pól działają
+// nadal, dlatego serwer szuka pliku pod obiema nazwami, a każde pole czyta funkcją z().
 let konf = {};
-try { konf = JSON.parse(fs.readFileSync(path.join(KAT, 'konfiguracja.json'), 'utf8')); } catch { /* domyślne */ }
+for (const nazwa of ['config.json', 'konfiguracja.json']) {
+  if (!fs.existsSync(path.join(KAT, nazwa))) continue;
+  try { konf = JSON.parse(fs.readFileSync(path.join(KAT, nazwa), 'utf8')); } catch { /* wartości domyślne */ }
+  break;
+}
+// Wartość pola ustawień: pierwsza z podanych nazw, która jest w pliku.
+const z = (...pola) => { for (const p of pola) if (konf[p] !== undefined) return konf[p]; return undefined; };
 // ścieżka z ustawień: względna liczy się od folderu aplikacji, a "~/" oznacza folder domowy
 const sciezka = (p) => path.resolve(KAT, p.startsWith('~/') ? path.join(os.homedir(), p.slice(2)) : p);
 
-const PORT = Number(arg('--port') || process.env.MASZYNOPIS_PORT || konf.port || 4750);
+const PORT = Number(arg('--port') || process.env.MASZYNOPIS_PORT || z('port') || 4750);
 // Szuflada: folder na teksty bez projektu. Tylko ten folder serwer może sam założyć.
-const TEKSTY = sciezka(arg('--texts', '--teksty') || process.env.MASZYNOPIS_TEKSTY || konf.folderTekstow || 'texts');
+const TEKSTY = sciezka(arg('--texts', '--teksty') || process.env.MASZYNOPIS_TEKSTY || z('textsFolder', 'folderTekstow') || 'texts');
 // Folder główny (pole "root" w ustawieniach, parametr --root): wszystkie foldery projektów leżą
 // w nim i poza niego serwer nie zapisuje. Dawna nazwa pola i parametru, "korzen", działa nadal.
 // Bez folderu głównego w ustawieniach (i przy uruchomieniu z samym --texts) jest nim szuflada,
 // czyli aplikacja pracuje w jednym folderze.
 const ROOT_Z_POLECENIA = arg('--root') || arg('--korzen');
-const ROOT_Z_USTAWIEN = konf.root || konf.korzen;
+const ROOT_Z_USTAWIEN = z('root', 'korzen');
 const KORZEN = ROOT_Z_POLECENIA ? sciezka(ROOT_Z_POLECENIA) : (!arg('--texts', '--teksty') && ROOT_Z_USTAWIEN ? sciezka(ROOT_Z_USTAWIEN) : TEKSTY);
 // Pamięć aplikacji: bieżący folder, ostatnio używane foldery i spis tekstów napisanych w Maszynopisie.
 const PLIK_STANU = path.resolve(KAT, arg('--state', '--stan') || 'stan.json');
@@ -44,9 +52,9 @@ const API = 2; // rośnie, gdy zmienia się rozmowa strony z serwerem; strona od
 // rozpoznaje, że na porcie działa starsza kopia, prosi ją o zakończenie i zajmuje jej miejsce.
 const KOD = Math.round(fs.statSync(fileURLToPath(import.meta.url)).mtimeMs);
 const OKNO = flaga('--window', '--okno');
-// W czym otwiera się okno aplikacji: nazwa programu (na przykład "Safari"), "chrome-okno"
+// W czym otwiera się okno aplikacji: nazwa programu (na przykład "Safari"), "chrome-window"
 // (osobne okno Chrome bez pasków) albo pusty napis (domyślna przeglądarka systemu).
-const PRZEGLADARKA = arg('--browser', '--przegladarka') ?? konf.przegladarka ?? '';
+const PRZEGLADARKA = arg('--browser', '--przegladarka') ?? z('browser', 'przegladarka') ?? '';
 const ADRES = `http://localhost:${PORT}`;
 const PUBLIC = path.join(KAT, 'public');
 const LIMIT = 2 * 1024 * 1024; // największy tekst przyjmowany do zapisu
@@ -59,10 +67,10 @@ const MIME = {
 };
 
 // Język komunikatów w oknie terminala i w dzienniku. Kolejność: parametr --language, pole "jezyk"
-// w konfiguracja.json, zmienne systemu (LANG), a na macOS bez nich język systemu. Gdy nic
+// w config.json, zmienne systemu (LANG), a na macOS bez nich język systemu. Gdy nic
 // nie wskazuje na polski, serwer pisze po angielsku. Strona wybiera swój język osobno.
 function jezykSerwera() {
-  const podany = arg('--language', '--jezyk') || konf.jezyk;
+  const podany = arg('--language', '--jezyk') || z('language', 'jezyk');
   if (podany === 'pl' || podany === 'en') return podany;
   const zmienna = process.env.LC_ALL || process.env.LC_MESSAGES || process.env.LANG || '';
   if (zmienna && !/^(C|POSIX)\b/.test(zmienna)) return zmienna.toLowerCase().startsWith('pl') ? 'pl' : 'en';
@@ -92,8 +100,8 @@ const POMIJANE = new Set(['node_modules', 'venv', 'env', 'dist', 'build', '__pyc
   'DerivedData', 'site-packages', 'bower_components', 'coverage', 'tmp', 'cache',
   // miejsca, w których nikt nie pisze tekstów, a które zaśmiecałyby wyniki szukania
   'images', 'img', 'assets',
-  // własne nazwy folderów do pomijania: pole "pomijane" w ustawieniach
-  ...(Array.isArray(konf.pomijane) ? konf.pomijane.filter((n) => typeof n === 'string') : [])]);
+  // własne nazwy folderów do pomijania: pole "skipped" w ustawieniach (dawniej "pomijane")
+  ...(Array.isArray(z('skipped', 'pomijane')) ? z('skipped', 'pomijane').filter((n) => typeof n === 'string') : [])]);
 const widoczny = (nazwa) => !nazwa.startsWith('.') && !POMIJANE.has(nazwa);
 
 const wKorzeniu = (p) => p === KORZEN || p.startsWith(KORZEN + path.sep);
@@ -588,7 +596,7 @@ function znajdzChrome() {
 
 function otworzOkno(adres = ADRES) {
   const uruchom = (cmd, args) => spawn(cmd, args, { detached: true, stdio: 'ignore' }).unref();
-  if (PRZEGLADARKA === 'chrome-okno') {
+  if (PRZEGLADARKA === 'chrome-window' || PRZEGLADARKA === 'chrome-okno') {
     const chrome = znajdzChrome();
     if (chrome) return uruchom(chrome, [`--app=${adres}`, '--window-size=1500,980']);
   } else if (PRZEGLADARKA && process.platform === 'darwin') {

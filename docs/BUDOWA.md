@@ -9,7 +9,7 @@ Nazwy plików, pól ustawień i komentarze w kodzie są po polsku.
 | Plik | Rola |
 |---|---|
 | `server.js` | Serwer lokalny bez paczek npm: podaje aplikację i czyta oraz zapisuje pliki `.md`. |
-| `konfiguracja.json` | Ustawienia osobiste: port, folder główny, szuflada i przeglądarka. Plik jest poza repozytorium, a jego wzorem jest `konfiguracja.przyklad.json`. |
+| `config.json` | Ustawienia osobiste: port, folder główny, szuflada i przeglądarka. Plik jest poza repozytorium, a jego wzorem jest `config.example.json`. Dawna nazwa pliku, `konfiguracja.json`, i dawne polskie nazwy pól działają nadal. |
 | `stan.json` | Pamięć aplikacji: bieżący folder, ostatnio używane foldery, spis tekstów napisanych w aplikacji razem z typem każdego tekstu i liczba słów napisanych każdego dnia. Powstaje przy pierwszym zapisie. |
 | `public/index.html`, `public/styl.css` | Kartka, wałek, pasek sterowania. |
 | `public/js/app.js` | Pisanie po kartce, przesuw kartki, zapis, tryby. |
@@ -50,7 +50,7 @@ Serwer uruchomiony z ikony zapisuje swój dziennik w `~/Library/Logs/Maszynopis/
 - **Druk.** Wymiary wydruku ustawia tabela `DRUK` na początku `public/js/app.js`.
 - **Kroje.** Listę krojów ustawia obiekt `CZCIONKI` na początku `public/js/app.js`. Dodawanie kroju opisuje [`KROJE.md`](KROJE.md).
 - **Dźwięk.** Proporcje głośności między dźwiękami ustawia tabela `GLOSNOSCI` na początku `public/js/dzwiek.js`.
-- **Foldery pomijane przy szukaniu.** Serwer pomija foldery techniczne, takie jak `node_modules`. Własne nazwy dopisuje się w polu `"pomijane"` w `konfiguracja.json`, na przykład `"pomijane": ["archiwum"]`.
+- **Foldery pomijane przy szukaniu.** Serwer pomija foldery techniczne, takie jak `node_modules`. Własne nazwy dopisuje się w polu `"skipped"` w `config.json`, na przykład `"skipped": ["archiwum"]`.
 - **Napisy.** Nowy napis dopisuje się w `public/js/slownik.js` od razu w obu językach, czego pilnuje próba słownika.
 
 ## Dźwięk
@@ -63,7 +63,7 @@ Dźwięku wyliczanego w kodzie aplikacja nie używa. Dwie takie wersje brzmiały
 
 ## Język
 
-Strona bierze język z przeglądarki albo z pola „Język / Language” w ustawieniach. Dopisek `?jezyk=en` albo `?jezyk=pl` w adresie wymusza język na jedno otwarcie. Komunikaty serwera w oknie terminala idą za językiem systemu, a parametr `--language pl` albo pole `"jezyk": "pl"` w `konfiguracja.json` ustawia go na stałe.
+Strona bierze język z przeglądarki albo z pola „Język / Language” w ustawieniach. Dopisek `?lang=en` albo `?lang=pl` w adresie wymusza język na jedno otwarcie. Komunikaty serwera w oknie terminala idą za językiem systemu, a parametr `--language pl` albo pole `"language": "pl"` w `config.json` ustawia go na stałe.
 
 ## Pamięć i wersje
 

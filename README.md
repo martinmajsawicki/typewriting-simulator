@@ -57,7 +57,7 @@ first. Check that Node.js 18 or newer is installed, get the repository,
 run "node server.js --window" and confirm that http://localhost:4750 shows
 a sheet of paper. On macOS, also build the app icon with
 tools/zbuduj-aplikacje.sh. Then ask me which folder I keep my writing in
-and put it into konfiguracja.json. Finally, tell me how to start the app
+and put it into config.json. Finally, tell me how to start the app
 next time.
 ```
 
@@ -71,11 +71,11 @@ This builds `~/Applications/Typewriting Simulator.app` with its own icon. You op
 
 ### Your own folders
 
-Out of the box the app creates nothing outside its own folder. To write into your own folders instead of `texts/`, copy `konfiguracja.przyklad.json` to `konfiguracja.json` and put in your paths. A path may be absolute, relative to the app folder, or start with `~/` for your home folder.
+Out of the box the app creates nothing outside its own folder. To write into your own folders instead of `texts/`, copy `config.example.json` to `config.json` and put in your paths. A path may be absolute, relative to the app folder, or start with `~/` for your home folder.
 
 - `root` is the folder inside which you pick project folders, for example `~/Documents`. The app never writes outside it.
-- `folderTekstow` (texts folder) is the drawer for texts that belong to no project. It must lie inside the root.
-- `przegladarka` (browser) is the program the app opens in, for example `"Safari"`. Leave it empty for the system default.
+- `textsFolder` is the drawer for texts that belong to no project. It must lie inside the root.
+- `browser` is the program the app opens in, for example `"Safari"`. Leave it empty for the system default.
 - `port` is the port of the local server.
 
 ## Your first sheet
