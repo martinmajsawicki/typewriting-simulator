@@ -1,0 +1,141 @@
+{
+ "uderzenie": [
+  {
+   "plik": "uderzenie-01.wav",
+   "ms": 248,
+   "szczyt": 0.92
+  },
+  {
+   "plik": "uderzenie-02.wav",
+   "ms": 248,
+   "szczyt": 0.92
+  },
+  {
+   "plik": "uderzenie-03.wav",
+   "ms": 248,
+   "szczyt": 0.92
+  },
+  {
+   "plik": "uderzenie-04.wav",
+   "ms": 248,
+   "szczyt": 0.92
+  },
+  {
+   "plik": "uderzenie-05.wav",
+   "ms": 248,
+   "szczyt": 0.91
+  },
+  {
+   "plik": "uderzenie-06.wav",
+   "ms": 248,
+   "szczyt": 0.85
+  },
+  {
+   "plik": "uderzenie-07.wav",
+   "ms": 248,
+   "szczyt": 0.88
+  },
+  {
+   "plik": "uderzenie-08.wav",
+   "ms": 248,
+   "szczyt": 0.89
+  },
+  {
+   "plik": "uderzenie-09.wav",
+   "ms": 248,
+   "szczyt": 0.92
+  },
+  {
+   "plik": "uderzenie-10.wav",
+   "ms": 248,
+   "szczyt": 0.92
+  },
+  {
+   "plik": "uderzenie-11.wav",
+   "ms": 248,
+   "szczyt": 0.74
+  },
+  {
+   "plik": "uderzenie-12.wav",
+   "ms": 248,
+   "szczyt": 0.89
+  },
+  {
+   "plik": "uderzenie-13.wav",
+   "ms": 248,
+   "szczyt": 0.91
+  },
+  {
+   "plik": "uderzenie-14.wav",
+   "ms": 248,
+   "szczyt": 0.91
+  }
+ ],
+ "spacja": [
+  {
+   "plik": "spacja-1.wav",
+   "ms": 225,
+   "szczyt": 0.42
+  },
+  {
+   "plik": "spacja-2.wav",
+   "ms": 224,
+   "szczyt": 0.42
+  },
+  {
+   "plik": "spacja-3.wav",
+   "ms": 223,
+   "szczyt": 0.42
+  },
+  {
+   "plik": "spacja-4.wav",
+   "ms": 230,
+   "szczyt": 0.42
+  },
+  {
+   "plik": "spacja-5.wav",
+   "ms": 231,
+   "szczyt": 0.42
+  }
+ ],
+ "dzwonek": [
+  {
+   "plik": "dzwonek.wav",
+   "ms": 1120,
+   "szczyt": 0.5
+  }
+ ],
+ "karetka": [
+  {
+   "plik": "karetka-1.wav",
+   "ms": 1180,
+   "szczyt": 0.6
+  },
+  {
+   "plik": "karetka-2.wav",
+   "ms": 1310,
+   "szczyt": 0.6
+  }
+ ],
+ "kartka": [
+  {
+   "plik": "kartka.wav",
+   "ms": 770,
+   "szczyt": 0.4
+  }
+ ],
+ "cofniecie": [
+  {
+   "plik": "cofniecie.wav",
+   "ms": 146,
+   "szczyt": 0.4
+  }
+ ],
+ "pusty": [
+  {
+   "plik": "pusty.wav",
+   "ms": 108,
+   "szczyt": 0.3
+  }
+ ]
+}

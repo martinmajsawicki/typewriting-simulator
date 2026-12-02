@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Typewriting Simulator</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="styl.css">
+</head>
+<!-- Napisy wstawia skrypt z pliku js/slownik.js, po polsku albo po angielsku. Element podaje
+     klucz napisu w atrybucie data-t (treść), data-t-title, data-t-placeholder albo data-t-aria. -->
+<body class="maszyna">
+  <header id="pasek">
+    <!-- Wiersz przycisków: lewa grupa zaczyna się na lewym brzegu kartki, prawa kończy na prawym,
+         a przełącznik stoi na osi kartki. Pod nim wiersz danych, wyśrodkowany na tej samej osi. -->
+    <div id="przyciski">
+      <div class="grupa lewa">
+        <button id="btn-teksty" type="button" data-t="pasek.teksty"></button>
+        <button id="btn-nowa" type="button" data-t="pasek.nowa"></button>
+        <button id="btn-wyrzuc" type="button" data-t="pasek.wyrzuc" data-t-title="pasek.wyrzuc-opis" hidden></button>
+        <button id="btn-folder" type="button"></button>
+      </div>
+      <div class="przelacznik" id="tryb" role="group" data-t-aria="pasek.tryb">
+        <button type="button" data-tryb="maszyna" data-t="pasek.maszyna" data-t-title="pasek.maszyna-opis"></button>
+        <button type="button" data-tryb="korekta" data-t="pasek.korekta" data-t-title="pasek.korekta-opis"></button>
+      </div>
+      <div class="grupa prawa">
+        <button id="btn-typ" type="button" data-t-title="pasek.typ-opis" hidden></button>
+        <button id="btn-czystopis" type="button" data-t="pasek.czystopis" data-t-title="pasek.czystopis-opis"></button>
+        <button id="btn-drukuj" type="button" data-t="pasek.drukuj" data-t-title="pasek.drukuj-opis"></button>
+        <button id="btn-ustawienia" type="button" data-t="pasek.ustawienia"></button>
+      </div>
+    </div>
+    <div id="dane"><span id="nazwa"></span><span id="status"></span><span id="licznik"></span></div>
+  </header>
+
+  <aside id="teksty" hidden>
+    <h2 data-t="teksty.tytul"></h2>
+    <p id="dzis" hidden></p>
+    <ul id="lista-tekstow"></ul>
+    <p id="folder"></p>
+  </aside>
+
+  <aside id="ustawienia" hidden>
+    <h2 data-t="ustawienia.tytul"></h2>
+    <label><span data-t="ustawienia.dzwiek"></span>
+      <select id="dzwiek">
+        <option value="wszystko" data-t="ustawienia.dzwiek-wszystko"></option>
+        <option value="dzwonek" data-t="ustawienia.dzwiek-dzwonek"></option>
+        <option value="cisza" data-t="ustawienia.dzwiek-cisza"></option>
+      </select>
+    </label>
+    <label><span data-t="ustawienia.glosnosc"></span>
+      <input id="glosnosc" type="range" min="0" max="1" step="0.05" value="0.8">
+    </label>
+    <label><span data-t="ustawienia.powrot"></span>
+      <select id="powrot">
+        <option value="reczny" data-t="ustawienia.powrot-reczny"></option>
+        <option value="sam" data-t="ustawienia.powrot-sam"></option>
+      </select>
+    </label>
+    <label class="pole-wyboru"><input id="pelny-ekran" type="checkbox"> <span data-t="ustawienia.pelny-ekran"></span></label>
+    <label><span data-t="ustawienia.czcionka"></span>
+      <select id="czcionka">
+        <option value="coslinum">Coslinum 52</option>
+        <option value="olivetti">Olivetti Lettera 22</option>
+        <option value="special-elite">Special Elite</option>
+        <option value="courier">Courier</option>
+        <option value="courier-new">Courier New</option>
+        <option value="pt-mono">PT Mono</option>
+      </select>
+    </label>
+    <!-- ten wybór jest podpisany w obu językach naraz, żeby dało się go znaleźć w każdym z nich -->
+    <label><span>Język / Language</span>
+      <select id="jezyk">
+        <option value="auto" data-t="ustawienia.jezyk-auto"></option>
+        <option value="pl">Polski</option>
+        <option value="en">English</option>
+      </select>
+    </label>
+
+    <!-- Widok: każdy dodatek ma własny włącznik (atrybut data-widok podaje jego nazwę w ustawieniach) -->
+    <h2 data-t="widok.tytul"></h2>
+    <label class="pole-wyboru"><input type="checkbox" data-widok="czysta"> <span data-t="widok.czysta"></span></label>
+    <h3 data-t="widok.na-kartce"></h3>
+    <label class="pole-wyboru"><input type="checkbox" data-widok="dopisek"> <span data-t="widok.dopisek"></span></label>
+    <label class="pole-wyboru"><input type="checkbox" data-widok="numer"> <span data-t="widok.numer"></span></label>
+    <label class="pole-wyboru"><input type="checkbox" data-widok="podzialka"> <span data-t="widok.podzialka"></span></label>
+    <h3 data-t="widok.liczniki"></h3>
+    <label class="pole-wyboru"><input type="checkbox" data-widok="slowa"> <span data-t="widok.slowa"></span></label>
+    <label class="pole-wyboru"><input type="checkbox" data-widok="znaki"> <span data-t="widok.znaki"></span></label>
+    <label class="pole-wyboru"><input type="checkbox" data-widok="czas"> <span data-t="widok.czas"></span></label>
+    <label class="pole-wyboru"><input type="checkbox" data-widok="strona"> <span data-t="widok.strona"></span></label>
+    <label class="pole-wyboru"><input type="checkbox" data-widok="dzis"> <span data-t="widok.dzis"></span></label>
+    <label class="w-wierszu"><span data-t="widok.tempo"></span>
+      <input id="tempo" type="number" min="60" max="300" step="5" inputmode="numeric">
+    </label>
+    <h3 data-t="widok.przyciski"></h3>
+    <label class="pole-wyboru"><input type="checkbox" data-widok="wyrzuc"> <span data-t="widok.wyrzuc"></span></label>
+    <label class="pole-wyboru"><input type="checkbox" data-widok="typ"> <span data-t="widok.typ"></span></label>
+    <label class="pole-wyboru"><input type="checkbox" data-widok="drukuj"> <span data-t="widok.drukuj"></span></label>
+    <!-- podpis na samym dole ustawień: nazwa aplikacji, autor i odnośnik do jego profilu -->
+    <p id="podpis"><span>Typewriting Simulator · Marcin Sawicki</span>
+      <a href="https://www.linkedin.com/in/msawicki/" target="_blank" rel="noopener" data-t="podpis.linkedin"></a></p>
+  </aside>
+
+  <aside id="typy" hidden>
+    <h2 data-t="typ.tytul"></h2>
+    <ul id="lista-typow"></ul>
+    <div id="typ-pola" hidden>
+      <label class="w-wierszu"><span data-t="typ.dlugosc"></span>
+        <span class="para"><input id="typ-dlugosc" type="number" min="1" max="200000" step="1" inputmode="numeric">
+          <select id="typ-jednostka">
+            <option value="znaki" data-t="typ.jednostka-znaki"></option>
+            <option value="slowa" data-t="typ.jednostka-slowa"></option>
+            <option value="minuty" data-t="typ.jednostka-minuty"></option>
+          </select></span>
+      </label>
+      <label class="w-wierszu"><span data-t="typ.czesci"></span>
+        <select id="typ-czesci"><option value="2">2</option><option value="3">3</option><option value="4">4</option></select>
+      </label>
+    </div>
+    <p class="podpowiedz" data-t="typ.podpowiedz"></p>
+  </aside>
+
+  <aside id="foldery" hidden>
+    <h2 data-t="foldery.tytul"></h2>
+    <input id="szukaj-folderu" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" data-t-placeholder="foldery.szukaj" data-t-aria="foldery.szukaj-opis">
+    <ul id="lista-folderow"></ul>
+    <p class="podpowiedz" id="podpowiedz-folderu"></p>
+  </aside>
+
+  <main id="biurko">
+    <div id="stos">
+      <div id="strony" aria-hidden="true"></div>
+      <div id="arkusz-korekty" class="kartka ciagla">
+        <textarea id="korekta" spellcheck="false" autocomplete="off" autocapitalize="off" data-t-aria="pole.korekta"></textarea>
+      </div>
+    </div>
+    <div id="maszyna" aria-hidden="true">
+      <div id="walek"></div>
+    </div>
+    <div id="prowadnica" aria-hidden="true"></div>
+  </main>
+
+  <div id="komunikat" hidden></div>
+
+  <!-- Niewidoczne pole, które przyjmuje pisanie w trybie maszyny. -->
+  <textarea id="wejscie" spellcheck="false" autocomplete="off" autocapitalize="off" autocorrect="off" data-t-aria="pole.wejscie"></textarea>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

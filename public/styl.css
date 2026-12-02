@@ -1,0 +1,574 @@
+/* Maszynopis: kartka na całe okno i wałek maszyny. Wszystkie wymiary (--rozmiar, --lh, --ch,
+   --margines, --gora, --linia) wylicza app.js z szerokości okna, żeby wiersz 62 znaków zawsze
+   wypełniał kartkę. Wartości poniżej są tylko na chwilę przed pierwszym pomiarem. */
+
+:root {
+  --tusz: #25222c;
+  --papier: #f2ecdd;
+  --tlo: #1a1715;
+  --tlo-ciemne: #0e0c0b;
+  --guma: #1b1a1a;
+  --pismo: "Coslinum 52", Courier, "Courier New", monospace;
+  --walek: 130px;             /* wysokość pasa ze zdjęciem wałka */
+  --rozmiar: 28px;
+  --lh: 48px;                 /* wysokość wiersza */
+  --ch: 17px;                 /* szerokość znaku */
+  --kolumny: 62;
+  --margines: 110px;          /* margines kartki z lewej i prawej */
+  --gora: 106px;              /* margines kartki u góry */
+  --dol: 106px;               /* margines kartki u dołu */
+  --odstep: 26px;             /* przerwa między kartkami */
+  --wierszy: 30;              /* ile wierszy mieści kartka */
+  --grubosc: 400;             /* grubość pisma */
+  --linia: 80vh;              /* wysokość, na której maszyna pisze: tuż nad wałkiem */
+  --pasek: #d6cdbd;
+  /* Obudowa maszyny: kolory zmierzone na zdjęciach Olivetti Lettera 22 (public/look/ZRODLO.md).
+     Lakier obudowy, klawisz z oświetlonym wierzchem i ciemnym przodem, jedyny czerwony klawisz. */
+  --lakier: #b3b8a2;
+  --lakier-cien: #8f9482;
+  --klawisz: #2b3640;
+  --klawisz-wierzch: #3d4a56;
+  --klawisz-przod: #0d1016;
+  --znak: #f0f6f2;
+  --czerwien: #a8261b;
+  --czerwien-wierzch: #c2372a;
+  --czerwien-przod: #6d140d;
+  --druk: #20241d;            /* ciemny druk na lakierze */
+  --druk-cichy: #40443a;      /* druk drugiego planu: opisy i podpowiedzi */
+  --tabliczka: #15181c;       /* czarna tabliczka z jasnym napisem */
+  --pole: #dfe3d2;            /* jasne wnętrze pól i list rozwijanych na lakierze */
+  --pole-brzeg: #7b8070;
+  --napisy: Futura, "Avenir Next", "Century Gothic", -apple-system, sans-serif;
+}
+
+/* Krój pisma odwzorowujący czcionki Olivetti Lettera 22 (pochodzenie i licencja: public/look/ZRODLO.md) */
+@font-face {
+  font-family: "Olivetti Lettera 22";
+  src: url("look/olivetti-lettera-22.ttf") format("truetype");
+  font-display: block;
+}
+
+/* Krój Coslinum 52: litery z odbitek maszynopisu z 1952 roku (pochodzenie: public/look/ZRODLO.md).
+   Trzy pliki to trzy różne odbicia każdego znaku. */
+@font-face { font-family: "Coslinum 52"; src: url("look/coslinum-52-a.ttf") format("truetype"); font-display: block; }
+@font-face { font-family: "Coslinum 52 B"; src: url("look/coslinum-52-b.ttf") format("truetype"); font-display: block; }
+@font-face { font-family: "Coslinum 52 C"; src: url("look/coslinum-52-c.ttf") format("truetype"); font-display: block; }
+
+/* Krój Special Elite, autor Brian J. Bonislawsky (Astigmatic), licencja Apache 2.0 (look/LICENCJA-special-elite.txt). */
+@font-face { font-family: "Special Elite"; src: url("look/special-elite.ttf") format("truetype"); font-display: block; }
+
+* { box-sizing: border-box; }
+
+html, body { height: 100%; margin: 0; }
+
+body {
+  background: radial-gradient(130% 100% at 50% 20%, var(--tlo) 0%, var(--tlo-ciemne) 100%);
+  color: var(--pasek);
+  font: 13px/1.4 -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+  overflow: hidden;
+}
+/* zrzut ekranu do dokumentacji: bez animacji, żeby zdjęcie nie złapało ruchu w połowie */
+body.zrzut, body.zrzut * { transition: none !important; animation: none !important; }
+/* w czasie pisania na ekranie zostaje tylko kartka: znika kursor myszy i pasek sterowania */
+body.maszyna.pisze { cursor: none; }
+
+/* ---------- pasek sterowania */
+
+/* Pasek ma dwa wiersze. Wiersz przycisków opiera się na trzech liniach kartki: lewa grupa
+   zaczyna się na jej lewym brzegu, prawa kończy na prawym, a przełącznik stoi na osi. Pod nim
+   leży wiersz danych, wyśrodkowany na tej samej osi. Brzeg paska (--brzeg-paska) i szerokość
+   przycisku (--przycisk) wylicza app.js z szerokości kartki. */
+#pasek {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 30;
+  padding: 10px var(--brzeg-paska, 4vw);
+  white-space: nowrap;
+  /* matowy lakier obudowy: światło z góry, u dołu cienka ciemniejsza krawędź blachy */
+  background:
+    linear-gradient(180deg, #ffffff22 0, #ffffff00 34%, #00000000 70%, #0000001f 100%),
+    var(--lakier);
+  box-shadow: inset 0 1px 0 #ffffff40, inset 0 -1px 0 var(--lakier-cien), 0 2px 0 #00000080, 0 10px 22px #00000070;
+  transition: transform .35s ease, opacity .35s ease;
+}
+/* pasek chowa się przy pierwszym uderzeniu w klawisz i wraca po ruchu myszy */
+body.maszyna.pisze #pasek { transform: translateY(-100%); opacity: 0; pointer-events: none; }
+#przyciski { display: grid; grid-template-columns: 1fr auto 1fr; grid-template-areas: "lewa tryb prawa"; align-items: center; column-gap: 24px; }
+#przyciski .grupa.lewa { grid-area: lewa; }
+#przyciski .grupa.prawa { grid-area: prawa; }
+#przyciski .przelacznik { grid-area: tryb; }
+/* Węższe okno: układ wybiera app.js (wymiarujPasek). W dwóch wierszach grupy zostają przy
+   brzegach, a przełącznik trybu schodzi pod nie na oś. W trzech wierszach każda grupa ma własny
+   wiersz i wszystko jest wyśrodkowane na osi kartki. */
+#pasek[data-uklad="2"] #przyciski { grid-template-columns: 1fr 1fr; grid-template-areas: "lewa prawa" "tryb tryb"; row-gap: 8px; }
+#pasek[data-uklad="3"] #przyciski { grid-template-columns: 1fr; grid-template-areas: "lewa" "prawa" "tryb"; row-gap: 8px; }
+#pasek[data-uklad="2"] #przyciski .przelacznik, #pasek[data-uklad="3"] #przyciski .przelacznik { justify-self: center; }
+#pasek[data-uklad="3"] #przyciski .grupa { justify-content: center; }
+#przyciski .grupa { display: flex; gap: 8px; min-width: 0; }
+#przyciski .grupa.prawa { justify-content: flex-end; }
+/* Wszystkie przyciski paska mają jedną szerokość i jedną wysokość. Każdy jest klawiszem
+   w kształcie belki spacji: ciemny, lekko wypukły, z jaśniejszym wierzchem, wąskim odblaskiem
+   na górnej krawędzi i krótkim cieniem rzuconym na lakier. */
+#przyciski button {
+  flex: 0 0 auto; width: var(--przycisk, 120px); height: 32px; padding: 0 8px 2px;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  border: 0; border-radius: 16px;
+  font: 500 12.5px/1 Futura, "Avenir Next", "Century Gothic", -apple-system, sans-serif; letter-spacing: .03em; color: var(--znak);
+  background: linear-gradient(180deg, var(--klawisz-wierzch) 0, var(--klawisz) 46%, var(--klawisz-przod) 74%, var(--klawisz-przod) 100%);
+  box-shadow: inset 0 1px 0 #7c8a9466, inset 0 -1px 1px #000000a0, 0 1px 0 #00000055, 0 3px 4px #2a2f2466;
+  transition: transform 60ms ease-out, box-shadow 60ms ease-out, filter 120ms;
+}
+#przyciski button:hover { filter: brightness(1.12); }
+/* wciśnięty klawisz opada, jego cień się skraca, a wierzch ciemnieje */
+#przyciski button:active {
+  transform: translateY(2px); filter: brightness(.9);
+  box-shadow: inset 0 1px 0 #7c8a9440, inset 0 -1px 1px #000000a0, 0 0 0 #00000055, 0 1px 1px #2a2f2466;
+}
+#przyciski button:focus-visible { outline: 2px solid var(--druk); outline-offset: 2px; }
+#przyciski #btn-folder { color: var(--znak); }
+#przyciski #btn-folder::after, #przyciski #btn-typ::after { color: #9aa7ad; }
+/* przełącznik trybu: dwa klawisze obok siebie, a wybrany jest jedynym czerwonym klawiszem maszyny */
+#przyciski .przelacznik { gap: 2px; }
+#przyciski .przelacznik button { margin-left: 0; }
+#przyciski .przelacznik button:first-child { border-radius: 16px 4px 4px 16px; }
+#przyciski .przelacznik button:last-child { border-radius: 4px 16px 16px 4px; }
+#przyciski .przelacznik button[aria-pressed="true"] {
+  color: var(--znak);
+  background: linear-gradient(180deg, var(--czerwien-wierzch) 0, var(--czerwien) 46%, var(--czerwien-przod) 78%, var(--czerwien-przod) 100%);
+  box-shadow: inset 0 1px 0 #ffb3a366, inset 0 -1px 1px #00000090, 0 1px 0 #00000055, 0 3px 4px #2a2f2466;
+}
+#przyciski button[hidden] { display: none; }
+/* wiersz danych: nazwa pliku, stan zapisu i liczniki, rozdzielone kropką */
+#dane {
+  margin-top: 6px; height: 22px; display: flex; justify-content: center; align-items: center;
+  color: var(--druk); opacity: .85; font-size: 12px; overflow: hidden;
+}
+#dane > span { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+#dane > span:empty { display: none; }
+#dane > span + span::before { content: "·"; margin: 0 .7em; color: var(--druk); opacity: .5; }
+#status.uwaga { color: #7d150c; font-weight: 600; }
+/* napis karty próbnej: zawsze widoczny, także gdy pasek jest schowany */
+#proba {
+  position: fixed; z-index: 60; top: calc(var(--pasek-wys, 80px) + 8px); left: 50%; transform: translateX(-50%);
+  background: #f0b46a; color: #1d1814; font-weight: 600; padding: 5px 12px; border-radius: 5px; box-shadow: 0 4px 12px #0008;
+}
+#licznik { font-variant-numeric: tabular-nums; }
+
+button, select {
+  font: inherit; color: #e9e0cf; background: #2e2823; border: 1px solid #4a4037; border-radius: 5px;
+  padding: 4px 9px; cursor: pointer;
+}
+button:hover, select:hover { background: #3a322b; }
+button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px solid #c9a36a; outline-offset: 1px; }
+label { display: inline-flex; align-items: center; gap: 6px; color: #a89e8c; }
+#glosnosc { accent-color: #c9a36a; }
+
+.przelacznik { display: flex; }
+.przelacznik button { border-radius: 0; margin-left: -1px; }
+.przelacznik button:first-child { border-radius: 5px 0 0 5px; margin-left: 0; }
+.przelacznik button:last-child { border-radius: 0 5px 5px 0; }
+.przelacznik button[aria-pressed="true"] { background: #c9a36a; border-color: #c9a36a; color: #1d1814; }
+
+/* ---------- panele */
+
+/* Cztery panele (lista tekstów, wybór folderu, typ tekstu, ustawienia) są z tej samej blachy co
+   pasek: lakier obudowy z ciemnym drukiem. Nazwy grup i zaznaczona pozycja stoją na czarnych
+   tabliczkach z jasnym napisem, a pola i listy rozwijane mają jasne wnętrze. */
+#teksty, #ustawienia, #foldery, #typy {
+  color: var(--druk);
+  background: linear-gradient(180deg, #ffffff1c 0, #ffffff00 22%), var(--lakier);
+  box-shadow: inset 0 1px 0 #ffffff40, 0 0 0 1px #6f7464, 0 18px 40px #000000a0;
+  scrollbar-color: var(--lakier-cien) transparent;
+}
+:is(#teksty, #ustawienia, #foldery, #typy) :is(button, select, input):focus-visible { outline: 2px solid var(--druk); outline-offset: 1px; }
+/* Pozycja listy pod kursorem wypukla się jak przetłoczenie w blasze: światło z góry kładzie
+   jasną krawędź u góry i ciemną u dołu, a pod spodem leży krótki cień. Naciśnięta pozycja
+   wciska się z powrotem w blachę. */
+:is(#lista-tekstow, #lista-folderow, #lista-typow) li button {
+  transition: box-shadow 90ms ease-out, transform 60ms ease-out;
+}
+:is(#lista-tekstow, #lista-folderow, #lista-typow) li button:hover {
+  background: linear-gradient(180deg, #ffffff3d 0, #ffffff14 42%, #00000010 100%);
+  box-shadow: inset 0 1px 0 #ffffff80, inset 0 -1px 0 #00000030, inset 1px 0 0 #ffffff2e, inset -1px 0 0 #0000001c,
+    0 1px 2px #00000045, 0 3px 6px #00000022;
+}
+:is(#lista-tekstow, #lista-folderow, #lista-typow) li button:active {
+  transform: translateY(1px);
+  background: linear-gradient(180deg, #00000026 0, #00000010 100%);
+  box-shadow: inset 0 1px 3px #00000060, inset 0 -1px 0 #ffffff45;
+}
+/* pozycja wskazana strzałkami na liście folderów: jasny napis na tabliczce */
+#lista-folderow li button.wybrany:hover { background: var(--tabliczka); }
+#lista-folderow li button.wybrany .plik { color: var(--znak); }
+#lista-folderow li button.wybrany .opis,
+#lista-folderow li button.wybrany.biezacy .plik::after { color: #b9c2bd; }
+/* lista rozwijana: jasna pastylka z własną strzałką */
+:is(#ustawienia, #typy) select {
+  appearance: none; -webkit-appearance: none; height: 26px; padding: 0 28px 0 10px; border-radius: 13px;
+  color: var(--druk); border: 1px solid var(--pole-brzeg);
+  background: var(--pole) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%2320241d' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 10px center;
+}
+:is(#ustawienia, #typy) select:hover { background-color: #e9ecde; }
+/* pole wyboru: jasne okienko, a zaznaczone ma w środku ciemny kwadrat */
+#ustawienia input[type="checkbox"] {
+  appearance: none; -webkit-appearance: none; flex: none; width: 14px; height: 14px; margin: 0; border-radius: 3px;
+  border: 1px solid #4d5246; background: var(--pole); cursor: pointer;
+  box-shadow: inset 0 1px 2px #00000045, 0 1px 0 #ffffff40;
+}
+#ustawienia input[type="checkbox"]:checked { background: var(--tabliczka); border-color: var(--tabliczka); box-shadow: inset 0 0 0 2.5px var(--pole), 0 1px 0 #ffffff40; }
+#ustawienia input[type="checkbox"]:disabled { cursor: default; }
+#ustawienia #glosnosc { accent-color: var(--klawisz); }
+
+/* ---------- lista tekstów */
+
+#teksty {
+  position: fixed; z-index: 40; top: calc(var(--pasek-wys, 80px) + 8px); left: var(--brzeg-paska, 4vw); width: min(376px, calc(100vw - 2 * var(--brzeg-paska, 4vw))); max-height: calc(100vh - var(--pasek-wys, 80px) - 30px); overflow: auto;
+  border: 0; border-radius: 8px; padding: 12px 14px;
+}
+#teksty h2 { margin: 0 0 8px; font: 500 13px/1.2 var(--napisy); letter-spacing: .04em; color: var(--druk); }
+#dzis { margin: -4px 0 8px; color: var(--druk); font-weight: 600; font-size: 12px; }
+#lista-tekstow { list-style: none; margin: 0; padding: 0; }
+#lista-tekstow li button {
+  display: block; width: 100%; text-align: left; background: none; border: 0; border-radius: 5px; padding: 7px 8px;
+}
+#lista-tekstow .plik { color: var(--druk); overflow-wrap: anywhere; }
+#lista-tekstow .opis { color: var(--druk-cichy); font-size: 12px; display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#lista-tekstow .pusto { color: var(--druk-cichy); padding: 7px 8px; }
+#folder { margin: 10px 0 0; color: var(--druk-cichy); font-size: 11.5px; overflow-wrap: anywhere; }
+/* nazwa grupy na liście stoi na czarnej tabliczce, tak jak nazwy grup w ustawieniach */
+#lista-tekstow .naglowek {
+  width: fit-content; max-width: 100%; margin: 12px 0 4px; padding: 4px 7px 3px; border-radius: 2px;
+  background: var(--tabliczka); color: var(--znak); font: 500 11px/1 var(--napisy); letter-spacing: .08em; text-transform: uppercase;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+#lista-tekstow .naglowek:first-child { margin-top: 0; }
+
+/* ---------- panel ustawień */
+
+#ustawienia {
+  position: fixed; z-index: 40; top: calc(var(--pasek-wys, 80px) + 8px); right: var(--brzeg-paska, 4vw); width: min(376px, calc(100vw - 2 * var(--brzeg-paska, 4vw))); max-height: calc(100vh - var(--pasek-wys, 80px) - 30px); overflow: auto;
+  display: flex; flex-direction: column; gap: 12px;
+  border: 0; border-radius: 8px; padding: 12px 14px 16px;
+}
+#ustawienia[hidden] { display: none; }
+#ustawienia h2 { margin: 0; font: 500 13px/1.2 var(--napisy); letter-spacing: .04em; color: var(--druk); }
+#ustawienia label { display: flex; flex-direction: column; align-items: stretch; gap: 4px; color: var(--druk-cichy); }
+#ustawienia label.pole-wyboru { flex-direction: row; align-items: center; gap: 8px; color: var(--druk); }
+#ustawienia select { width: 100%; }
+#ustawienia #glosnosc { width: 100%; }
+/* część „Widok”: nagłówek części, nazwy grup i włączniki jeden pod drugim */
+#ustawienia h2 + label, #ustawienia h3 + label { margin-top: -4px; }
+#ustawienia h2:not(:first-child) { margin-top: 6px; padding-top: 12px; border-top: 1px solid var(--lakier-cien); box-shadow: inset 0 1px 0 #ffffff30; }
+#ustawienia h3 {
+  align-self: flex-start; margin: 2px 0 0; padding: 4px 7px 3px; border-radius: 2px;
+  background: var(--tabliczka); color: var(--znak); font: 500 11px/1 var(--napisy); letter-spacing: .08em; text-transform: uppercase;
+}
+#ustawienia label.pole-wyboru + label.pole-wyboru { margin-top: -6px; }
+#ustawienia label.pole-wyboru:has(input:disabled) { color: var(--druk-cichy); opacity: .6; }
+#ustawienia label.w-wierszu { flex-direction: row; align-items: center; justify-content: space-between; gap: 10px; }
+#ustawienia input[type="number"] {
+  font: inherit; width: 72px; color: var(--druk); background: var(--pole); border: 1px solid var(--pole-brzeg); border-radius: 13px; padding: 4px 10px;
+}
+
+/* podpis na dole ustawień: nazwa i autor jak napis na tabliczce znamionowej, obok odnośnik */
+#podpis {
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 12px;
+  margin: 6px 0 0; padding-top: 12px; border-top: 1px solid var(--lakier-cien); box-shadow: inset 0 1px 0 #ffffff30;
+  font-size: 11.5px; color: var(--druk-cichy);
+}
+#podpis span { font: 500 11px/1.3 var(--napisy); letter-spacing: .06em; text-transform: uppercase; }
+#podpis a { color: var(--druk); text-decoration: underline; text-decoration-color: #20241d80; text-underline-offset: 2px; }
+#podpis a:hover { text-decoration-color: var(--druk); }
+#podpis a:focus-visible { outline: 2px solid var(--druk); outline-offset: 2px; border-radius: 2px; }
+
+/* ---------- wybór folderu projektu */
+
+#btn-folder::after { content: " ▾"; color: var(--druk-cichy); }
+#foldery {
+  position: fixed; z-index: 40; top: calc(var(--pasek-wys, 80px) + 8px); left: var(--brzeg-paska, 4vw); width: min(376px, calc(100vw - 2 * var(--brzeg-paska, 4vw))); max-height: calc(100vh - var(--pasek-wys, 80px) - 30px); display: flex; flex-direction: column;
+  border: 0; border-radius: 8px; padding: 12px 14px;
+}
+#foldery[hidden] { display: none; }
+#foldery h2 { margin: 0 0 8px; font: 500 13px/1.2 var(--napisy); letter-spacing: .04em; color: var(--druk); }
+#szukaj-folderu {
+  font: inherit; font-size: 15px; color: var(--druk); background: var(--pole); border: 1px solid var(--pole-brzeg); border-radius: 6px;
+  padding: 8px 10px; margin-bottom: 8px; outline: 0;
+}
+#szukaj-folderu:focus { border-color: var(--druk); }
+#szukaj-folderu::placeholder { color: var(--druk-cichy); opacity: .8; }
+#lista-folderow { list-style: none; margin: 0; padding: 0; overflow: auto; }
+#lista-folderow li button { display: block; width: 100%; text-align: left; background: none; border: 0; border-radius: 5px; padding: 6px 8px; }
+#lista-folderow li button.wybrany { background: var(--tabliczka); }
+#lista-folderow .plik { color: var(--druk); }
+#lista-folderow li button.biezacy .plik::after { content: var(--napis-tu-piszesz, ""); color: var(--druk-cichy); font-size: 12px; }
+#lista-folderow .opis { color: var(--druk-cichy); font-size: 12px; display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#lista-folderow .pusto { color: var(--druk-cichy); padding: 7px 8px; }
+#foldery .podpowiedz { margin: 8px 0 0; color: var(--druk-cichy); font-size: 11.5px; }
+
+/* ---------- typ tekstu */
+
+#btn-typ::after { content: " ▾"; color: var(--druk-cichy); }
+#typy {
+  position: fixed; z-index: 40; top: calc(var(--pasek-wys, 80px) + 8px); right: var(--brzeg-paska, 4vw); width: min(376px, calc(100vw - 2 * var(--brzeg-paska, 4vw))); max-height: calc(100vh - var(--pasek-wys, 80px) - 30px); overflow: auto;
+  display: flex; flex-direction: column; gap: 10px;
+  border: 0; border-radius: 8px; padding: 12px 14px;
+}
+#typy[hidden], #typ-pola[hidden] { display: none; }
+#typy h2 { margin: 0; font: 500 13px/1.2 var(--napisy); letter-spacing: .04em; color: var(--druk); }
+#lista-typow { list-style: none; margin: 0; padding: 0; }
+/* Lista typów jest tabelką: okienko wyboru, nazwa, a z prawej długość i liczba części w jednej
+   kolumnie. Wybrany typ ma ciemną kropkę w okienku, tak jak pola wyboru w ustawieniach, a grupy
+   typów (krótkie wpisy, notki, dłuższe teksty, własny) rozdziela cienka kreska. */
+#lista-typow li button {
+  display: grid; grid-template-columns: 12px minmax(0, 1fr) auto; align-items: center; column-gap: 8px;
+  width: 100%; text-align: left; background: none; border: 0; border-radius: 5px; padding: 5px 6px;
+}
+#lista-typow li button::before {
+  content: ""; width: 12px; height: 12px; border-radius: 50%; border: 1px solid #4d5246; background: var(--pole);
+  box-shadow: inset 0 1px 2px #00000045, 0 1px 0 #ffffff40;
+}
+#lista-typow li button.wybrany::before { background: var(--tabliczka); border-color: var(--tabliczka); box-shadow: inset 0 0 0 2.5px var(--pole), 0 1px 0 #ffffff40; }
+#lista-typow .plik { color: var(--druk); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#lista-typow .opis { color: var(--druk-cichy); font-size: 12px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+#lista-typow li.grupa { margin-top: 5px; padding-top: 5px; border-top: 1px solid var(--lakier-cien); box-shadow: inset 0 1px 0 #ffffff30; }
+#typ-pola { display: flex; flex-direction: column; gap: 8px; padding-top: 10px; border-top: 1px solid var(--lakier-cien); box-shadow: inset 0 1px 0 #ffffff30; }
+#typy label.w-wierszu { display: flex; flex-direction: row; align-items: center; justify-content: space-between; gap: 10px; color: var(--druk-cichy); }
+#typy .para { display: flex; gap: 6px; }
+#typy input[type="number"] {
+  font: inherit; width: 84px; color: var(--druk); background: var(--pole); border: 1px solid var(--pole-brzeg); border-radius: 13px; padding: 4px 10px;
+}
+#typy .podpowiedz { margin: 0; color: var(--druk-cichy); font-size: 11.5px; white-space: normal; }
+
+/* ---------- kartka */
+
+#biurko { position: fixed; inset: 0; overflow: hidden; }
+
+#stos {
+  position: absolute; left: 0; top: 0; will-change: transform;
+  transition: transform 70ms linear;
+}
+#stos.powrot { transition: transform 150ms ease-out; } /* wałek obraca się o wiersz od razu, przy ruchu dźwigni */
+#stos.zmiana-kartki { transition: transform 620ms cubic-bezier(.3, .1, .2, 1); } /* stara kartka wyjeżdża, nowa się wkręca */
+#stos.bez-ruchu { transition: none; }
+
+/* Kartka mieści stałą liczbę wierszy, tak jak strona wydruku. Kolejne kartki leżą jedna pod
+   drugą, rozdzielone przerwą, więc przy cofaniu widać, gdzie kończy się strona. */
+.kartka {
+  position: relative;
+  width: calc(var(--kolumny) * var(--ch) + 2 * var(--margines));
+  height: calc(var(--gora) + var(--wierszy) * var(--lh) + var(--dol));
+  margin-bottom: var(--odstep);
+  padding: var(--gora) var(--margines) var(--dol);
+  /* prawdziwy papier: kafel ze skanu, lekko ocieplony kolorem tła */
+  background-color: var(--papier);
+  background-image:
+    linear-gradient(90deg, #0000000d 0, #0000 18px, #0000 calc(100% - 18px), #0000000f 100%),
+    url("look/papier.jpg");
+  background-size: auto, 1024px auto;
+  background-blend-mode: normal, multiply;
+  box-shadow:
+    0 1px 0 #fff8 inset,
+    0 2px 3px #0006,
+    0 18px 40px #0008;
+}
+
+/* dopisek ołówkiem na górnym marginesie kartki: folder i plik, do którego trafia tekst */
+#miejsce {
+  position: absolute; left: var(--margines); right: var(--margines); top: calc(var(--gora) * .32);
+  font: 12.5px/1.3 -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif; letter-spacing: .02em;
+  color: #6f675a; opacity: .75; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; user-select: none;
+}
+
+/* numer strony w prawym górnym rogu drugiej i kolejnych kartek: odbity tym samym krojem
+   i tuszem co tekst, nad prawym końcem pierwszego wiersza */
+.numer {
+  position: absolute; right: var(--margines); top: calc(var(--gora) - var(--lh) * 1.45);
+  font: var(--grubosc) var(--rozmiar)/var(--lh) var(--pismo); letter-spacing: 0;
+  color: var(--tusz); text-shadow: 0 0 .03em #25222c8c; user-select: none;
+}
+
+/* wyrzucana kartka unosi się i znika, zanim trafi do kosza */
+.kartka.wyrzucana { transition: transform .32s ease-in, opacity .32s ease-in; transform: translateY(-46px) rotate(-1.2deg); opacity: 0; }
+
+/* Podziałka długości: kreski ołówkiem na lewym marginesie kartki, na granicach części tekstu
+   i na końcu zamierzonej długości. Kreska leży pod wierszem o numerze --rzad na swojej kartce. */
+.kreska {
+  position: absolute; left: calc(var(--margines) * .2); width: calc(var(--margines) * .5);
+  top: calc(var(--gora) + var(--rzad) * var(--lh));
+  border-top: 1.5px solid #6f675a; opacity: .75; user-select: none;
+}
+.kreska span {
+  position: absolute; left: 0; bottom: 3px;
+  font: 11.5px/1 -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif; letter-spacing: .02em; color: #6f675a; white-space: nowrap;
+}
+/* granica wyliczona na zapas, dla tekstu jeszcze nienapisanego, jest kreską przerywaną */
+.kreska.szacunek { border-top-style: dashed; }
+/* tekst przekroczył zamierzoną długość: kreska końca zmienia kolor na kolor prowadnicy */
+.kreska.przekroczona { border-top-color: #b3402e; opacity: .9; }
+.kreska.przekroczona span { color: #b3402e; }
+body.bez-podzialki .kreska, body.czysta-kartka .kreska { display: none; }
+
+/* Dodatki na kartce mają włączniki w ustawieniach. „Czysta kartka” chowa dopisek z folderem
+   i podziałkę, a numery stron zostawia, bo są częścią maszynopisu i mają własny włącznik. */
+body.bez-dopisku #miejsce, body.czysta-kartka #miejsce { display: none; }
+body.bez-numerow .numer { display: none; }
+
+/* arkusz trybu korekty: jedna ciągła kartka, bez podziału na strony */
+.kartka.ciagla { height: auto; min-height: 60vh; margin-bottom: 0; }
+
+.pismo, #korekta {
+  font-family: var(--pismo); font-size: var(--rozmiar); line-height: var(--lh); font-weight: var(--grubosc);
+  color: var(--tusz); font-variant-ligatures: none; letter-spacing: 0;
+}
+
+.pismo { text-shadow: 0 0 .03em #25222c8c; user-select: none; }
+.wiersz { height: var(--lh); white-space: pre; }
+
+/* jeden odbity znak; odmiany v0-v5 dają nierówny tusz i nierówną linię pisma */
+.z { display: inline-block; width: var(--ch); text-align: center; position: relative; }
+.v1 { opacity: .86; }
+.v2 { transform: translateY(.035em); }
+.v3 { opacity: .93; transform: translateY(-.03em); }
+.v4 { opacity: .8; transform: translateY(.015em) rotate(.6deg); }
+.v5 { transform: translateY(-.015em) rotate(-.5deg); }
+/* Coslinum 52 ma trzy odbicia każdego znaku: odmiana znaku wybiera jedno z nich, więc takie same litery
+   obok siebie zwykle się różnią. Nazwę kroju ustawia na body funkcja wymiaruj() w app.js. */
+body[data-kroj="coslinum"] :is(.z.v1, .z.v4) { font-family: "Coslinum 52 B", var(--pismo); }
+body[data-kroj="coslinum"] :is(.z.v2, .z.v5) { font-family: "Coslinum 52 C", var(--pismo); }
+
+/* skreślenie: znak przebity literą x, jak na maszynie */
+.z.s::after {
+  content: "x"; position: absolute; left: 0; top: 0; width: 100%; text-align: center; opacity: .92;
+}
+
+.z.swiezy { animation: odbicie 110ms ease-out; }
+@keyframes odbicie {
+  from { opacity: .15; transform: translateY(.08em) scale(1.12); }
+}
+
+#korekta {
+  display: none; width: calc(100% + 6px); min-height: 40vh; /* zapas, żeby wiersz 62 znaków mieścił się jak na maszynie */ border: 0; outline: 0; resize: none; overflow: hidden;
+  background: transparent; padding: 0; margin: 0; white-space: pre-wrap; overflow-wrap: break-word;
+  caret-color: #b3402e;
+}
+
+/* ---------- wałek maszyny: jedyny widoczny element maszyny, wycięty ze zdjęcia prawdziwej
+   Olivetti Lettera 22. Pas pokazuje pręt dociskowy z dwiema rolkami i wałek pod nim; nad
+   prętem jest przezroczysty, więc widać przez niego kartkę. */
+
+#maszyna {
+  position: absolute; left: 0; right: 0; bottom: 0; height: var(--walek); z-index: 10; pointer-events: none;
+}
+/* cień pręta i wałka na papierze tuż nad nimi */
+#maszyna::before {
+  content: ""; position: absolute; left: 0; right: 0; top: -6%; height: 22%;
+  background: linear-gradient(#0000, #00000026);
+}
+#walek {
+  position: absolute; inset: 0;
+  background: url("look/walek.png") center top / 100% 100% no-repeat;
+}
+
+/* prowadnica: czerwona kreska pod miejscem, w które uderzy następna czcionka */
+#prowadnica {
+  position: absolute; z-index: 12; left: 0; top: calc(var(--linia) - .12 * var(--lh));
+  width: var(--ch); height: 3px;
+  background: #b3402e; border-radius: 1px; opacity: .85;
+  transition: transform 70ms linear;
+  pointer-events: none;
+}
+/* powrót na początek wiersza trwa tyle, ile w nagraniu mija od ruchu dźwigni do uderzenia o zderzak */
+#prowadnica.powrot { transition: transform 520ms cubic-bezier(.35, .05, .25, 1); }
+
+/* ---------- tryb korekty: zwykła, przewijana kartka */
+
+body.korekta #biurko { overflow: auto; }
+body.korekta #stos { position: static; transform: none !important; margin: 104px auto 80px; width: max-content; transition: none; }
+body.korekta #strony, body.korekta #maszyna, body.korekta #prowadnica { display: none; }
+body.maszyna #arkusz-korekty { display: none; }
+body.korekta #korekta { display: block; }
+
+/* ---------- pole wejścia i komunikaty */
+
+#wejscie {
+  position: fixed; left: 0; bottom: 0; width: 1px; height: 1px; opacity: 0; border: 0; padding: 0;
+  resize: none; overflow: hidden; pointer-events: none;
+}
+
+/* Komunikat jest tabliczką przykręconą do maszyny: lakier obudowy z ciemnym drukiem, jasna górna
+   krawędź, cienka wytłoczona ramka i po jednym wkręcie z każdej strony. Przyciski w komunikacie
+   są małymi klawiszami, takimi jak w pasku. */
+#komunikat {
+  position: fixed; z-index: 50; left: 50%; bottom: 26px; transform: translateX(-50%);
+  display: flex; align-items: center; gap: 12px; max-width: min(92vw, 760px);
+  padding: 10px 14px; border-radius: 6px; color: var(--druk);
+  background: linear-gradient(180deg, #ffffff2e 0, #ffffff00 38%, #0000001a 100%), var(--lakier);
+  box-shadow: inset 0 1px 0 #ffffff66, inset 0 -1px 0 #0000003d, 0 0 0 1px #5d6253, 0 2px 0 #00000080, 0 12px 26px #000000a6;
+  outline: 1px solid #0000002b; outline-offset: -4px;
+}
+#komunikat[hidden] { display: none; }
+/* wkręty tabliczki: mała wypukła główka z rowkiem */
+#komunikat::before, #komunikat::after {
+  content: ""; flex: none; width: 7px; height: 7px; border-radius: 50%;
+  background:
+    linear-gradient(115deg, #0000 0 44%, #2b302799 44% 56%, #0000 56%),
+    radial-gradient(circle at 35% 30%, #eef1e6 0, #a3a896 50%, #6a6f60 100%);
+  box-shadow: 0 1px 0 #ffffff59, 0 0 0 1px #4d524680;
+}
+#komunikat button {
+  flex: none; height: 24px; padding: 0 12px 1px; border: 0; border-radius: 12px; white-space: nowrap;
+  font: 500 11.5px/1 var(--napisy); letter-spacing: .03em; color: var(--znak);
+  background: linear-gradient(180deg, var(--klawisz-wierzch) 0, var(--klawisz) 46%, var(--klawisz-przod) 78%, var(--klawisz-przod) 100%);
+  box-shadow: inset 0 1px 0 #7c8a9466, inset 0 -1px 1px #000000a0, 0 1px 0 #00000055, 0 2px 3px #2a2f2466;
+  transition: transform 60ms ease-out, filter 120ms;
+}
+#komunikat button:hover { filter: brightness(1.12); }
+#komunikat button:active { transform: translateY(1px); filter: brightness(.9); }
+#komunikat button:focus-visible { outline: 2px solid var(--druk); outline-offset: 2px; }
+/* nieudany zapis: czerwona tabliczka tuż pod linią pisania */
+#komunikat.alarm {
+  bottom: calc(var(--walek) * .22); top: auto; color: var(--znak);
+  background: linear-gradient(180deg, #ffffff26 0, #ffffff00 40%, #00000026 100%), var(--czerwien);
+  box-shadow: inset 0 1px 0 #ffb3a380, inset 0 -1px 0 #00000059, 0 0 0 1px #4d0f09, 0 2px 0 #00000080, 0 12px 26px #000000a6;
+  outline-color: #ffffff38;
+}
+#komunikat.alarm button:focus-visible { outline-color: var(--znak); }
+#pasek > #status.uwaga { opacity: 1; }
+
+/* ---------- wydruk: cały tekst na kartkach A4, krojem maszyny, czarno na białym.
+   Bez faktury papieru, wałka, paska i dopisku na marginesie. Wymiary pisma w milimetrach
+   (--druk-ch, --druk-rozmiar, --druk-lh) ustawia app.js. */
+
+/* Wydruk mieści się na A4 i na amerykańskim Letter, dlatego format papieru wybiera drukujący,
+   a nie strona. Trzydzieści wierszy zajmuje 238 mm. Razem z paskiem 8 mm na numer strony daje
+   to 246 mm, czyli tyle, ile zostaje na Letter przy marginesie 12 mm u góry i 20 mm u dołu.
+   Tekst zaczyna się więc 20 mm od górnego brzegu papieru, a numer strony stoi nad nim. */
+@page { margin: 12mm 25mm 20mm; }
+
+@media print {
+  html, body { height: auto; overflow: visible; background: #fff; }
+  #pasek, #teksty, #foldery, #ustawienia, #typy, #maszyna, #prowadnica, #komunikat, #wejscie, #miejsce, #proba, #arkusz-korekty, .kreska { display: none !important; }
+  #biurko { position: static; overflow: visible; }
+  #stos { position: static; transform: none !important; transition: none; }
+  #strony { display: block !important; }
+  /* każda kartka z ekranu to jedna strona wydruku */
+  .kartka { width: auto; height: auto; margin: 0; padding: 8mm 0 0; background: none; box-shadow: none; page-break-after: always; break-after: page; }
+  .kartka:last-child { page-break-after: auto; break-after: auto; }
+  /* blok tekstu ma stałą szerokość i stoi na środku, także gdy przeglądarka da inne marginesy */
+  .pismo {
+    width: var(--druk-szer); margin: 0 auto;
+    font-size: var(--druk-rozmiar); line-height: var(--druk-lh);
+    color: #000; text-shadow: none;
+  }
+  /* numer strony pismem maszyny, czarny, nad prawym końcem wiersza; pierwsza strona go nie ma,
+     a włącznik „Numer strony” i „Czysta kartka” chowają go tak samo jak na ekranie */
+  .numer {
+    top: 0; right: calc((100% - var(--druk-szer)) / 2);
+    font: var(--grubosc) var(--druk-rozmiar)/1 var(--pismo); letter-spacing: 0; color: #000; opacity: 1; text-shadow: none;
+  }
+  .wiersz { height: var(--druk-lh); break-inside: avoid; }
+  .z { width: var(--druk-ch); opacity: 1 !important; animation: none !important; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #stos, #stos.powrot, #stos.zmiana-kartki, #prowadnica, #prowadnica.powrot { transition: none; }
+  .z.swiezy { animation: none; }
+}

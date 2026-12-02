@@ -1,0 +1,17 @@
+Coslinum 52
+Copyright 2026 Marcin Sawicki
+
+Licensed under the Apache License, Version 2.0 (see LICENCJA-coslinum-52.txt).
+
+The letterforms are outlines of typewriter impressions found in a 1952 typescript:
+minutes of the Municipal National Council in Koszalin, held by Archiwum Panstwowe
+w Koszalinie (unit 26/130/0/1/6). The scans come from szukajwarchiwach.gov.pl.
+Coslinum is the Latin name of Koszalin.
+
+The glyphs ? ! & @ $ are adapted from Special Elite,
+Copyright (c) 2010 by Brian J. Bonislawsky DBA Astigmatic (AOETI),
+licensed under the Apache License, Version 2.0. They were scaled, re-weighted,
+narrowed where needed and given the same edge treatment as the rest of the typeface.
+
+Characters missing from the scanned pages were assembled from parts of impressions
+of the same typewriter. The whole process is described in tools/kroj/POCHODZENIE.md.

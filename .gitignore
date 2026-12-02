@@ -1,0 +1,25 @@
+# Pamięć aplikacji: zawiera nazwy prywatnych folderów i tytuły tekstów.
+stan.json
+
+# Ustawienia osobiste (wzór: konfiguracja.przyklad.json) i domyślny folder na teksty.
+konfiguracja.json
+texts/
+
+# Notatki osobiste osoby, która używa aplikacji.
+*-prywatne.md
+
+# Krój pisma "zai Olivetti Lettera 22" jest darmowy tylko do użytku osobistego,
+# więc nie wolno go rozpowszechniać w publicznym repozytorium (patrz public/look/ZRODLO.md).
+public/look/olivetti-lettera-22.ttf
+look-source/zai_olivetti_lettera_22_typewriter.zip
+
+# Krój Coslinum 52: skany stron maszynopisu (18 MB) pobiera się z archiwum, a ich listę i sumy kontrolne
+# podaje tools/kroj/POCHODZENIE.md. Wyniki pośrednie i kopie robocze banku wzorców są do odtworzenia.
+look-source/prl-koszalin-1952/*.jpg
+tools/kroj/wynik/
+tools/kroj/odbitki-wzorce.kopia-*.npz
+tools/kroj/odbitki-wzorce.uszkodzony.npz
+__pycache__/
+
+.DS_Store
+node_modules/
