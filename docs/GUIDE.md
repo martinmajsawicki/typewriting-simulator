@@ -43,7 +43,7 @@ An empty line always separates paragraphs.
 - The sheet rises from behind the platen, line by line. The typing line is always just above the platen, and only the type guide moves sideways: the mark of the place where the next character will strike.
 - A line has 62 characters. Seven characters before its end the bell rings.
 - A sheet holds 30 lines. When it is full, it rolls out and the next one feeds in by itself. Scrolling back with the mouse wheel shows the sheets one above another, and each sheet after the first carries its page number. The division into sheets is only a view and leaves no trace in the `.md` file.
-- At the first keystroke the control bar and the mouse pointer disappear and the browser goes full screen. The bar returns when you move the mouse. Esc returns from full screen to the window, and the app does not switch it on again by itself. Full screen can be turned off in the settings.
+- At the first keystroke the control bar and the mouse pointer disappear and the browser goes full screen. The bar returns when you move the mouse. Esc returns from full screen to the window, and the app does not switch it on again by itself. On a Mac, a window that already fills the screen stays as it is, because there the switch to full screen is an animation of the whole screen. Full screen can be turned off in the settings.
 - The top margin of the sheet carries a faint note with the folder and the file name. It shows where the text goes even when the bar is hidden. The note can be switched off in the settings and is never printed.
 
 ## Where your texts live

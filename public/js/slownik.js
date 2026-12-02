@@ -182,6 +182,10 @@ export const NAPISY = {
   'ustawienia.powrot-sam': ['sam (słowa same przechodzą do nowego wiersza)', 'automatic (words move to the next line by themselves)'],
   'ustawienia.powrot-reczny': ['ręczny (na końcu wiersza trzeba nacisnąć Enter)', 'manual (at the end of a line you have to press Enter)'],
   'ustawienia.pelny-ekran': ['Pełny ekran przy pisaniu (Esc wraca do okna)', 'Full screen while typing (Esc returns to the window)'],
+  'ustawienia.pelny-ekran-opis': [
+    'Na Macu okno, które już wypełnia ekran, zostaje bez zmian.',
+    'On a Mac, a window that already fills the screen stays as it is.',
+  ],
   'ustawienia.czcionka': ['Czcionka', 'Font'],
   'ustawienia.jezyk-auto': ['jak w przeglądarce', 'same as the browser'],
 

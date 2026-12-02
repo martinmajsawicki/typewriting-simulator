@@ -1288,10 +1288,16 @@ function zastosujJezyk({ zPanelu = false } = {}) {
 // a po wyjściu klawiszem Esc aplikacja nie wraca do pełnego ekranu sama.
 let byloPelnyEkran = false;
 let probyPelnegoEkranu = 0; // przeglądarka, która odmawia, dostaje trzy prośby i spokój
+// Na Macu przejście strony w pełny ekran to animacja całego ekranu. Gdy okno już wypełnia ekran
+// (zmaksymalizowane albo w pełnym ekranie systemu), zysk jest mały, a skok duży, więc takie okno
+// zostaje bez zmian. Zapas kilkunastu pikseli obejmuje okna ułożone przez system z marginesem.
+const MAC = /Mac/.test(navigator.platform || '') || /Macintosh/.test(navigator.userAgent || '');
+const oknoWypelniaEkran = () => window.outerWidth >= window.screen.availWidth - 20 && window.outerHeight >= window.screen.availHeight - 20;
 function wejdzWPelnyEkran() {
   const doc = document.documentElement;
   const prosba = doc.requestFullscreen || doc.webkitRequestFullscreen;
   if (!prosba || document.fullscreenElement || document.webkitFullscreenElement) return;
+  if (MAC && oknoWypelniaEkran()) return;
   if (!byloPelnyEkran && ++probyPelnegoEkranu > 3) return;
   try { const w = prosba.call(doc); if (w && w.catch) w.catch(() => {}); } catch { /* przeglądarka odmówiła */ }
 }

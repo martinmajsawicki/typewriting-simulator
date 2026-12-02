@@ -43,7 +43,7 @@ Pusty wiersz zawsze rozdziela akapity.
 - Kartka wysuwa się zza wałka w górę, wiersz po wierszu. Linia pisania jest zawsze tuż nad wałkiem, a w poziomie przesuwa się tylko prowadnica, czyli znacznik miejsca, w które uderzy następna czcionka.
 - Wiersz ma 62 znaki. Siedem znaków przed końcem wiersza dzwoni dzwonek.
 - Kartka mieści 30 wierszy. Gdy się zapełni, wysuwa się w górę, a następna wkręca się sama. Przy cofaniu kółkiem myszy widać kartki jedna nad drugą, a każda kolejna ma w rogu numer strony. Podział na kartki jest tylko widokiem i w pliku `.md` nie zostawia śladu.
-- Przy pierwszym uderzeniu w klawisz znika pasek sterowania i kursor myszy, a przeglądarka przechodzi na pełny ekran. Pasek wraca po ruchu myszy. Esc wraca z pełnego ekranu do okna i aplikacja nie włącza go wtedy ponownie sama. Pełny ekran wyłącza się w ustawieniach.
+- Przy pierwszym uderzeniu w klawisz znika pasek sterowania i kursor myszy, a przeglądarka przechodzi na pełny ekran. Pasek wraca po ruchu myszy. Esc wraca z pełnego ekranu do okna i aplikacja nie włącza go wtedy ponownie sama. Na Macu okno, które już wypełnia ekran, zostaje bez zmian, ponieważ przejście w pełny ekran jest tam animacją całego ekranu. Pełny ekran wyłącza się w ustawieniach.
 - Na górnym marginesie kartki jest słaby dopisek z folderem i nazwą pliku. Dzięki niemu widać, dokąd trafia tekst, także wtedy, gdy pasek jest schowany. Dopisek wyłącza się w ustawieniach i nigdy się nie drukuje.
 
 ## Gdzie leżą teksty
