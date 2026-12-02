@@ -22,7 +22,7 @@ Nazwy plików, pól ustawień i komentarze w kodzie są po polsku.
 | `tools/kroj/` | Narzędzia, które z odbitek maszynopisu budują krój Coslinum 52, i zapis jego powstawania `POCHODZENIE.md`. |
 | `tools/look/`, `look-source/` | Skrypt przygotowujący wzory wyglądu, skrypt rysujący ikonę `ikona.py` i pliki źródłowe wzorów. |
 | `tools/sound/`, `sound-source/` | Skrypty tnące nagranie na próbki i nagranie źródłowe maszyny (MP3, licencja CC0). |
-| `tools/zbuduj-aplikacje.sh` | Skrypt budujący aplikację z własną ikoną na macOS. |
+| `tools/build-app.sh` | Skrypt budujący aplikację z własną ikoną na macOS. Dawna nazwa, `tools/zbuduj-aplikacje.sh`, uruchamia ten sam skrypt. |
 | `tools/zrzut-ekranu.sh`, `docs/` | Skrypt robiący zrzuty ekranu do opisu aplikacji, same zrzuty i dokumenty. |
 | `tools/test-*.mjs` | Trzy próby, opisane niżej. |
 

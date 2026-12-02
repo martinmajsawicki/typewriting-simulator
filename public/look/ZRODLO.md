@@ -53,7 +53,7 @@ Wygląd aplikacji opiera się na trzech prawdziwych wzorach. Pliki źródłowe w
 - Obok dużej ikony skrypt zapisuje małą, `ikona-karta.png` (64 px), którą przeglądarka pokazuje na karcie z aplikacją.
 - Poziomy logotyp `docs/logo.png` rysuje skrypt `tools/look/logotyp.py`: ikona, a obok czarna tabliczka z nazwą, przykręcona do podkładki w kolorze lakieru. Napis jest w kroju Futura, a na systemie bez tego kroju w dołączonym Special Elite.
 - Ikona i logotyp są własnymi rysunkami i podlegają licencji kodu aplikacji.
-- Skrypt `tools/zbuduj-aplikacje.sh` zamienia ten plik na zestaw wielkości `.icns` i wkłada go do budowanej aplikacji.
+- Skrypt `tools/build-app.sh` zamienia ten plik na zestaw wielkości `.icns` i wkłada go do budowanej aplikacji.
 
 ```bash
 python3 tools/look/ikona.py public/look/ikona.png

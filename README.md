@@ -56,7 +56,7 @@ https://github.com/martinmajsawicki/typewriting-simulator. Read README.md
 first. Check that Node.js 18 or newer is installed, get the repository,
 run "node server.js --window" and confirm that http://localhost:4750 shows
 a sheet of paper. On macOS, also build the app icon with
-tools/zbuduj-aplikacje.sh. Then ask me which folder I keep my writing in
+tools/build-app.sh. Then ask me which folder I keep my writing in
 and put it into config.json. Finally, tell me how to start the app
 next time.
 ```
@@ -64,7 +64,7 @@ next time.
 ### An app icon on macOS
 
 ```bash
-tools/zbuduj-aplikacje.sh
+tools/build-app.sh
 ```
 
 This builds `~/Applications/Typewriting Simulator.app` with its own icon. You open it from Spotlight or Launchpad and can drag it to the Dock. The server then starts in the background, without a terminal window, and a folder dropped on the icon opens a new sheet in that folder.
