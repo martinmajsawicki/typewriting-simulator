@@ -1402,7 +1402,7 @@ el.szukaj.addEventListener('keydown', (e) => {
     if (listaWynikow.length) { wybrany = (wybrany + (e.key === 'ArrowDown' ? 1 : listaWynikow.length - 1)) % listaWynikow.length; rysujFoldery(); }
   } else if (e.key === 'Enter') {
     e.preventDefault();
-    if (listaWynikow[wybrany]) wybierzFolder(listaWynikow[wybrany].folder);
+    if (listaWynikow[wybrany]) { if (!e.repeat) stukKlawisza(); wybierzFolder(listaWynikow[wybrany].folder); }
   } else if (e.key === 'Escape') {
     e.preventDefault(); e.stopPropagation(); schowajPanele(); skupienie();
   }
@@ -1426,6 +1426,11 @@ for (const lista of document.querySelectorAll('#ustawienia select, #typy select'
 const stukKlawisza = () => dzwiek.graj('pusty', { moc: 0.55 });
 $('przyciski').addEventListener('pointerdown', (e) => { if (e.target.closest('button')) stukKlawisza(); });
 $('przyciski').addEventListener('keydown', (e) => { if ((e.key === 'Enter' || e.key === ' ') && !e.repeat && e.target.closest('button')) stukKlawisza(); });
+// Tak samo stuka wiersz na liście tekstów, folderów i typów tekstu.
+for (const miejsce of [el.lista, el.listaFolderow, $('lista-typow')]) {
+  miejsce.addEventListener('pointerdown', (e) => { const b = e.target.closest('button'); if (b && !b.disabled) stukKlawisza(); });
+  miejsce.addEventListener('keydown', (e) => { if ((e.key === 'Enter' || e.key === ' ') && !e.repeat && e.target.closest('button')) stukKlawisza(); });
+}
 el.btnTyp.addEventListener('click', pokazTypy);
 el.btnWyrzuc.addEventListener('click', async () => { await wyrzucKartke(); skupienie(); });
 for (const pole of [el.typDlugosc, el.typJednostka, el.typCzesci]) pole.addEventListener('change', zmienTyp);
