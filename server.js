@@ -107,9 +107,13 @@ const widoczny = (nazwa) => !nazwa.startsWith('.') && !POMIJANE.has(nazwa);
 const wKorzeniu = (p) => p === KORZEN || p.startsWith(KORZEN + path.sep);
 const wzgledna = (p) => (p === KORZEN ? '.' : path.relative(KORZEN, p).split(path.sep).join('/'));
 const SZUFLADA = wKorzeniu(TEKSTY) ? wzgledna(TEKSTY) : null;
-// Kosz: folder „wyrzucone” wewnątrz szuflady. Trafiają do niego wyrzucone kartki i teksty.
-// Aplikacja niczego z kosza nie usuwa. Gdy szuflada leży poza korzeniem, kosza nie ma.
-const KOSZ_NA_DYSKU = path.join(TEKSTY, 'wyrzucone');
+// Kosz: folder wewnątrz szuflady, do którego trafiają wyrzucone kartki i teksty. Aplikacja niczego
+// z kosza nie usuwa. Gdy szuflada leży poza korzeniem, kosza nie ma. Nazwę folderu widzi użytkownik
+// we własnych plikach, więc idzie ona za językiem serwera: „wyrzucone” po polsku, „discarded”
+// w każdym innym wypadku. Kosz, który już istnieje pod jedną z tych nazw, zostaje koszem bez
+// względu na język, żeby wyrzucone wcześniej kartki nie zniknęły z listy.
+const NAZWY_KOSZA = JEZYK === 'pl' ? ['wyrzucone', 'discarded'] : ['discarded', 'wyrzucone'];
+const KOSZ_NA_DYSKU = path.join(TEKSTY, NAZWY_KOSZA.find((n) => fs.existsSync(path.join(TEKSTY, n))) || NAZWY_KOSZA[0]);
 const KOSZ = SZUFLADA === null ? null : wzgledna(KOSZ_NA_DYSKU);
 
 // Folder podany przez stronę (ścieżka względem korzenia) -> ścieżka na dysku. Folder musi
@@ -390,7 +394,8 @@ async function ostatnieTeksty(ile = 8) {
   return out;
 }
 
-// Nazwa nowego pliku: data i kilka pierwszych słów tekstu.
+// Nazwa nowego pliku: data i kilka pierwszych słów tekstu. Tekst bez słów nadających się do nazwy
+// dostaje słowo zastępcze w języku serwera: „maszynopis” po polsku, „draft” w każdym innym wypadku.
 function nazwaZTresci(tresc) {
   const d = new Date();
   const data = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
@@ -398,7 +403,7 @@ function nazwaZTresci(tresc) {
   const czysta = tresc.replace(/~~.+?~~/g, '');
   const wiersz = czysta.split('\n').find((l) => l.trim()) || '';
   const slowa = uprosc(wiersz).replace(/[^a-z0-9]+/g, ' ').trim().split(' ').filter(Boolean).slice(0, 5).join('-').slice(0, 50).replace(/-+$/, '');
-  return `${data}-${slowa || 'maszynopis'}`;
+  return `${data}-${slowa || (JEZYK === 'pl' ? 'maszynopis' : 'draft')}`;
 }
 
 async function nowyTekst(folder, tresc, typ) {

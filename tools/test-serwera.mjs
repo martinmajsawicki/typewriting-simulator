@@ -117,7 +117,7 @@ try {
   assert.equal(d.tresc, `${TEKST}dopisek\n`);
 
   // w żadnym folderze nie został plik tymczasowy
-  for (const f of ['szuflada', 'projekt-a', 'projekt-b']) assert.ok(fs.readdirSync(path.join(korzen, f)).every((n) => n.endsWith('.md') || n === 'wyrzucone'));
+  for (const f of ['szuflada', 'projekt-a', 'projekt-b']) assert.ok(fs.readdirSync(path.join(korzen, f)).every((n) => n.endsWith('.md') || n === 'discarded'));
 
   // typ tekstu: serwer go pamięta, oddaje przy otwarciu i przenosi razem z plikiem
   ({ kod, d } = await wyslij('/api/typ', { folder: 'szuflada', nazwa, typ: 'notka' }));
@@ -142,17 +142,17 @@ try {
 
   // ---------- kosz: wyrzucenie całego tekstu i jednej kartki
   ({ d } = await wyslij('/api/stan'));
-  assert.equal(d.kosz, 'szuflada/wyrzucone');
+  assert.equal(d.kosz, 'szuflada/discarded');
   const folderPrzed = d.folder;
   ({ kod, d } = await wyslij('/api/nowy', { folder: 'projekt-a', tresc: 'Tekst do wyrzucenia w całości\n', typ: 'notka' }));
   const doKosza = d.nazwa;
   ({ kod, d } = await wyslij('/api/wyrzuc', { folder: 'projekt-a', nazwa: doKosza, wersja: 'nie ta' }));
   assert.deepEqual([kod, d.powod], [409, 'zmieniony']);
-  assert.ok(jest('projekt-a', doKosza) && !fs.existsSync(path.join(korzen, 'szuflada', 'wyrzucone', doKosza)), 'zła wersja niczego nie rusza');
+  assert.ok(jest('projekt-a', doKosza) && !fs.existsSync(path.join(korzen, 'szuflada', 'discarded', doKosza)), 'zła wersja niczego nie rusza');
   ({ d } = await wyslij(`/api/tekst?folder=projekt-a&nazwa=${encodeURIComponent(doKosza)}`));
   ({ kod, d } = await wyslij('/api/wyrzuc', { folder: 'projekt-a', nazwa: doKosza, wersja: d.wersja }));
-  assert.deepEqual([kod, d.kosz.folder, d.kosz.nazwa], [200, 'szuflada/wyrzucone', doKosza]);
-  assert.ok(!jest('projekt-a', doKosza) && jest('szuflada/wyrzucone', doKosza), 'plik leży tylko w koszu');
+  assert.deepEqual([kod, d.kosz.folder, d.kosz.nazwa], [200, 'szuflada/discarded', doKosza]);
+  assert.ok(!jest('projekt-a', doKosza) && jest('szuflada/discarded', doKosza), 'plik leży tylko w koszu');
   const wersjaWKoszu = d.kosz.wersja;
   // po wyrzuceniu aplikacja nie wraca sama do wyrzuconego tekstu i zostaje w tym samym folderze
   ({ d } = await wyslij('/api/stan'));
@@ -161,25 +161,25 @@ try {
   // kosz widać na liście, tekst z kosza da się otworzyć, a typ poszedł razem z nim
   ({ d } = await wyslij('/api/teksty?folder=projekt-a'));
   assert.deepEqual(d.kosz.map((t) => t.nazwa), [doKosza]);
-  assert.ok(!d.ostatnie.some((t) => t.folder === 'szuflada/wyrzucone'), 'wyrzucony tekst nie wraca na listę ostatnio pisanych');
-  ({ kod, d } = await wyslij(`/api/tekst?folder=${encodeURIComponent('szuflada/wyrzucone')}&nazwa=${encodeURIComponent(doKosza)}`));
+  assert.ok(!d.ostatnie.some((t) => t.folder === 'szuflada/discarded'), 'wyrzucony tekst nie wraca na listę ostatnio pisanych');
+  ({ kod, d } = await wyslij(`/api/tekst?folder=${encodeURIComponent('szuflada/discarded')}&nazwa=${encodeURIComponent(doKosza)}`));
   assert.deepEqual([kod, d.typ, d.tresc], [200, 'notka', 'Tekst do wyrzucenia w całości\n']);
   // tekstu z kosza nie wyrzuca się drugi raz
-  ({ kod, d } = await wyslij('/api/wyrzuc', { folder: 'szuflada/wyrzucone', nazwa: doKosza, wersja: wersjaWKoszu }));
+  ({ kod, d } = await wyslij('/api/wyrzuc', { folder: 'szuflada/discarded', nazwa: doKosza, wersja: wersjaWKoszu }));
   assert.deepEqual([kod, d.klucz], [400, 'juz-w-koszu']);
   // cofnięcie: zwykłe przeniesienie z kosza na dawne miejsce, razem z typem
-  ({ kod, d } = await wyslij('/api/przenies', { folder: 'szuflada/wyrzucone', nazwa: doKosza, doFolderu: 'projekt-a', wersja: wersjaWKoszu, jako: doKosza }));
+  ({ kod, d } = await wyslij('/api/przenies', { folder: 'szuflada/discarded', nazwa: doKosza, doFolderu: 'projekt-a', wersja: wersjaWKoszu, jako: doKosza }));
   assert.deepEqual([kod, d.folder, d.nazwa, d.typ], [200, 'projekt-a', doKosza, 'notka']);
   // jedna kartka z kilku: fragment trafia do kosza jako nowy plik, a w tekście zostaje reszta
   ({ kod, d } = await wyslij('/api/wyrzuc', { folder: 'projekt-a', nazwa: doKosza, wersja: d.wersja, reszta: 'Tekst do wyrzucenia', wyciete: 'w całości', kartka: 2 }));
   const fragment = doKosza.replace(/\.md$/, '-kartka-2.md');
   assert.deepEqual([kod, d.kosz.nazwa], [200, fragment]);
   assert.equal(tresc('projekt-a', doKosza), 'Tekst do wyrzucenia');
-  assert.equal(tresc('szuflada/wyrzucone', fragment), 'w całości\n');
+  assert.equal(tresc('szuflada/discarded', fragment), 'w całości\n');
   // druga taka sama kartka nie nadpisuje pierwszej
   ({ kod, d } = await wyslij('/api/wyrzuc', { folder: 'projekt-a', nazwa: doKosza, wersja: d.wersja, reszta: 'Tekst', wyciete: 'do wyrzucenia', kartka: 2 }));
   assert.equal(d.kosz.nazwa, doKosza.replace(/\.md$/, '-kartka-2-2.md'));
-  assert.equal(tresc('szuflada/wyrzucone', fragment), 'w całości\n', 'pierwszy fragment został nietknięty');
+  assert.equal(tresc('szuflada/discarded', fragment), 'w całości\n', 'pierwszy fragment został nietknięty');
   // pusta reszta i pusty fragment są odrzucane, zanim cokolwiek się zapisze
   ({ kod } = await wyslij('/api/wyrzuc', { folder: 'projekt-a', nazwa: doKosza, wersja: d.wersja, reszta: '  ', wyciete: 'Tekst', kartka: 1 }));
   assert.equal(kod, 409);
@@ -265,6 +265,27 @@ try {
     assert.ok(pamiec.dni['2999-01-02'].teksty);
   } finally {
     jutro.kill();
+  }
+
+  // ---------- kosz założony wcześniej pod polską nazwą zostaje koszem także przy angielskim serwerze,
+  // a tekst bez słów dostaje nazwę ze słowem zastępczym w języku serwera
+  await new Promise((r) => { setTimeout(r, 400); });
+  const dawny = fs.mkdtempSync(path.join(os.tmpdir(), 'maszynopis-proba-'));
+  fs.mkdirSync(path.join(dawny, 'szuflada', 'wyrzucone'), { recursive: true });
+  const trzeci = spawn(process.execPath, [path.join(KAT, 'server.js'), '--port', String(PORT), '--root', dawny,
+    '--texts', path.join(dawny, 'szuflada'), '--state', path.join(dawny, 'stan.json'), '--language', 'en'], { stdio: 'ignore' });
+  try {
+    for (let i = 0; ; i++) {
+      try { if ((await wyslij('/api/zdrowie')).d.korzen === dawny) break; } catch { /* serwer jeszcze wstaje */ }
+      if (i > 50) throw new Error('trzeci serwer próbny nie wstał');
+      await new Promise((r) => { setTimeout(r, 100); });
+    }
+    ({ d } = await wyslij('/api/stan'));
+    assert.equal(d.kosz, 'szuflada/wyrzucone', 'istniejący kosz zachowuje nazwę');
+    ({ d } = await wyslij('/api/nowy', { folder: 'szuflada', tresc: '...\n' }));
+    assert.match(d.nazwa, /^\d{4}-\d{2}-\d{2}-draft\.md$/, 'słowo zastępcze po angielsku');
+  } finally {
+    trzeci.kill();
   }
 
   console.log(`Serwer: wszystkie próby przeszły. Folder próbny: ${korzen}`);
