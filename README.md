@@ -1,3 +1,5 @@
+<p align="center"><img src="docs/logo.png" alt="Typewriting Simulator" width="640"></p>
+
 # Typewriting Simulator
 
 > A typewriter simulation for writing. Paper, ink and the sound of a real typewriter help you focus on the text.
@@ -101,7 +103,8 @@ Out of the box the app creates nothing outside its own folder. To write into you
 - **Olivetti Lettera 22 typeface:** its author, Tomasz Skowroński, offers it free for personal use only, so the file is not part of this repository. `docs/KROJE.md` says how to add it.
 - **Sound:** a recording of an Olivetti Lettera 22 by keithpeter on Freesound, CC0.
 - **Paper:** “Paper 001” from ambientCG, CC0.
-- **Platen and icon:** adaptations of the photo “Particolare Olivetti Lettera 22” by Pava on Wikimedia Commons, CC BY-SA 3.0 IT. The files `public/look/walek.png` and `public/look/ikona.png` are under the same licence.
+- **Platen:** an adaptation of the photo “Particolare Olivetti Lettera 22” by Pava on Wikimedia Commons, CC BY-SA 3.0 IT. The file `public/look/walek.png` is under the same licence.
+- **Icon:** the app's own drawing, a red typewriter key with the letter T, made by `tools/look/ikona.py` from plain shapes and covered by the licence of the code.
 
 The app was built with Claude Code, following the author's idea and direction.
 

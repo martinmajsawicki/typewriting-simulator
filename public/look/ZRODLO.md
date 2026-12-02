@@ -47,12 +47,17 @@ Wygląd aplikacji opiera się na trzech prawdziwych wzorach. Pliki źródłowe w
 
 ## Ikona aplikacji: `ikona.png`
 
-- Ikonę rysuje skrypt `tools/look/ikona.py` z dwóch wzorów opisanych wyżej: kartka powstaje z kafla papieru, a dół ikony to wycinek pasa `walek.png` z jedną rolką. Litera M i czerwona prowadnica są narysowane z prostych kształtów, bez użycia kroju pisma.
-- Ikona zawiera fragment zdjęcia wałka, więc jest utworem zależnym i podlega licencji CC BY-SA 3.0 IT, z podaniem autora zdjęcia (Pava).
+- Ikona pokazuje czerwony klawisz maszyny z jasną literą T na lakierze obudowy. To ten sam czerwony klawisz, który w pasku aplikacji oznacza wybrany tryb.
+- Ikonę rysuje skrypt `tools/look/ikona.py` z samych prostych kształtów: zaokrąglonych prostokątów, przejść kolorów i cieni. Litera T to dwie belki. Skrypt nie używa żadnego zdjęcia ani kroju pisma, więc daje ten sam obraz na każdym komputerze z Pythonem i bibliotekami Pillow i numpy.
+- Kolory są te same co w pasku: lakier `#b3b8a2`, czerwień `#a8261b` i jasny znak `#f0f6f2`.
+- Obok dużej ikony skrypt zapisuje małą, `ikona-karta.png` (64 px), którą przeglądarka pokazuje na karcie z aplikacją.
+- Poziomy logotyp `docs/logo.png` rysuje skrypt `tools/look/logotyp.py`: ikona, a obok czarna tabliczka z nazwą, przykręcona do podkładki w kolorze lakieru. Napis jest w kroju Futura, a na systemie bez tego kroju w dołączonym Special Elite.
+- Ikona i logotyp są własnymi rysunkami i podlegają licencji kodu aplikacji.
 - Skrypt `tools/zbuduj-aplikacje.sh` zamienia ten plik na zestaw wielkości `.icns` i wkłada go do budowanej aplikacji.
 
 ```bash
-python3 tools/look/ikona.py public/look public/look/ikona.png
+python3 tools/look/ikona.py public/look/ikona.png
+python3 tools/look/logotyp.py public/look/ikona.png docs/logo.png
 ```
 
 ## Kolory paska i klawiszy

@@ -1,3 +1,5 @@
+<p align="center"><img src="docs/logo.png" alt="Typewriting Simulator" width="640"></p>
+
 # Typewriting Simulator
 
 > Symulacja maszyny do pisania. Papier, tusz i dźwięk prawdziwej maszyny pomagają skupić się na tekście.
@@ -100,7 +102,8 @@ Bez ustawień aplikacja niczego nie zakłada poza własnym folderem. Żeby pisa�
 - **Krój Olivetti Lettera 22:** autor, Tomasz Skowroński, udostępnia go za darmo tylko do użytku osobistego, więc pliku nie ma w repozytorium. Dodanie go opisuje `docs/KROJE.md`.
 - **Dźwięk:** nagranie maszyny Olivetti Lettera 22, autor keithpeter, serwis Freesound, licencja CC0.
 - **Papier:** wzór „Paper 001” z serwisu ambientCG, licencja CC0.
-- **Wałek i ikona:** przeróbki zdjęcia „Particolare Olivetti Lettera 22”, autor Pava, Wikimedia Commons, licencja CC BY-SA 3.0 IT. Pliki `public/look/walek.png` i `public/look/ikona.png` podlegają tej samej licencji.
+- **Wałek:** przeróbka zdjęcia „Particolare Olivetti Lettera 22”, autor Pava, Wikimedia Commons, licencja CC BY-SA 3.0 IT. Plik `public/look/walek.png` podlega tej samej licencji.
+- **Ikona:** własny rysunek aplikacji, czerwony klawisz maszyny z literą T. Rysuje go skrypt `tools/look/ikona.py` z prostych kształtów i obejmuje go licencja kodu.
 
 Aplikacja powstała z pomocą Claude Code, według pomysłu i pod kierunkiem autora.
 
