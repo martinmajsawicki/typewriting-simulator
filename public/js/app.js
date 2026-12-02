@@ -2,7 +2,7 @@
 
 import { rozbierz, zawin, skresl, liczSlowa, liczZnaki, czystopis, podzialka, wytnijWiersze } from './model.js';
 import { Dzwiek } from './dzwiek.js';
-import { tl, maNapis, slowa, znaki, czytanie, lokalizacja, ustalJezyk, tlumaczStrone } from './jezyk.js';
+import { tl, maNapis, slowa, znaki, czytanie, lokalizacja, ustalJezyk, tlumaczStrone, jakiJezyk } from './jezyk.js';
 
 // ---------- ustawienia stałe
 
@@ -68,6 +68,8 @@ const el = {
   teksty: $('teksty'), lista: $('lista-tekstow'), folder: $('folder'),
   btnFolder: $('btn-folder'), foldery: $('foldery'), szukaj: $('szukaj-folderu'), listaFolderow: $('lista-folderow'),
   podpowiedzFolderu: $('podpowiedz-folderu'), jezyk: $('jezyk'), tempo: $('tempo'), btnDrukuj: $('btn-drukuj'),
+  korzen: $('korzen'), korzenSciezka: $('korzen-sciezka'), korzenSzuflada: $('korzen-szuflada'), korzenBlokada: $('korzen-blokada'),
+  btnKorzen: $('btn-korzen'), korzenWpis: $('korzen-wpis'), korzenPole: $('korzen-pole'), btnKorzenUstaw: $('btn-korzen-ustaw'),
   btnWyrzuc: $('btn-wyrzuc'),
   btnTyp: $('btn-typ'), typy: $('typy'), listaTypow: $('lista-typow'), typPola: $('typ-pola'),
   typDlugosc: $('typ-dlugosc'), typJednostka: $('typ-jednostka'), typCzesci: $('typ-czesci'),
@@ -1112,7 +1114,7 @@ async function wybierzFolder(folder) {
   skupienie();
 }
 
-function schowajPanele() { el.teksty.hidden = true; el.foldery.hidden = true; el.ustawienia.hidden = true; el.typy.hidden = true; }
+function schowajPanele() { el.teksty.hidden = true; el.foldery.hidden = true; el.ustawienia.hidden = true; el.typy.hidden = true; el.korzenWpis.hidden = true; }
 
 function pozycjaTekstu(t, zFolderem) {
   const li = document.createElement('li');
@@ -1213,6 +1215,8 @@ function ustawTryb(tryb, { bezPrzepisania = false } = {}) {
 
 function skupienie() {
   if (!el.foldery.hidden) { el.szukaj.focus(); return; } // otwarty wybór folderu zatrzymuje pisanie u siebie
+  // tak samo odsłonięte pole na ścieżkę folderu głównego: po powrocie z innego okna wklejona ścieżka trafia do niego
+  if (!el.ustawienia.hidden && !el.korzenWpis.hidden) { el.korzenPole.focus(); return; }
   (stan.tryb === 'maszyna' ? el.wejscie : el.korekta).focus({ preventScroll: true });
 }
 
@@ -1276,6 +1280,7 @@ function zastosujJezyk({ zPanelu = false } = {}) {
   if (!el.foldery.hidden) { opiszFoldery(); rysujFoldery(); }
   if (!el.teksty.hidden) rysujTeksty();
   rysujTypy();
+  pokazKorzen();
   if (alarmZapisu) pokazAlarmZapisu();
   else if (stan.konflikt === 'serwer') pokazAlarmSerwera();
   else if (stan.konflikt) pokazKonflikt();
@@ -1426,8 +1431,8 @@ for (const lista of document.querySelectorAll('#ustawienia select, #typy select'
 const stukKlawisza = () => dzwiek.graj('pusty', { moc: 0.55 });
 $('przyciski').addEventListener('pointerdown', (e) => { if (e.target.closest('button')) stukKlawisza(); });
 $('przyciski').addEventListener('keydown', (e) => { if ((e.key === 'Enter' || e.key === ' ') && !e.repeat && e.target.closest('button')) stukKlawisza(); });
-// Tak samo stuka wiersz na liście tekstów, folderów i typów tekstu.
-for (const miejsce of [el.lista, el.listaFolderow, $('lista-typow')]) {
+// Tak samo stuka wiersz na liście tekstów, folderów i typów tekstu oraz mały klawisz w ustawieniach.
+for (const miejsce of [el.lista, el.listaFolderow, $('lista-typow'), el.korzen]) {
   miejsce.addEventListener('pointerdown', (e) => { const b = e.target.closest('button'); if (b && !b.disabled) stukKlawisza(); });
   miejsce.addEventListener('keydown', (e) => { if ((e.key === 'Enter' || e.key === ' ') && !e.repeat && e.target.closest('button')) stukKlawisza(); });
 }
@@ -1541,6 +1546,7 @@ async function start() {
       if (!ok) { el.komunikat.hidden = true; stan.folder = serwer.folder; pokazStatus(); }
     }
   }
+  powiedzONowymKorzeniu(serwer);
   skupienie();
 }
 
@@ -1558,6 +1564,7 @@ async function poznajSerwer() {
     if (d.api !== API) throw new Error('stary');
     stan.folder = d.folder; stan.szuflada = d.szuflada; stan.korzen = d.korzen; stan.kosz = d.kosz; stan.dzis = d.dzis;
     pokazStatus();
+    pokazKorzen(d);
     return d;
   } catch {
     stan.konflikt = 'serwer';
@@ -1565,6 +1572,72 @@ async function poznajSerwer() {
     pokazAlarmSerwera();
     return null;
   }
+}
+
+// ---------- folder główny w panelu ustawień
+// Serwer mówi, gdzie jest folder główny, czy da się go tu zmienić i czy system ma okno wyboru
+// folderu. Starszy serwer o folderze głównym nie mówi nic i wtedy tej części panelu nie ma.
+let opisKorzenia = null;
+function pokazKorzen(d = opisKorzenia) {
+  opisKorzenia = d && typeof d.korzenZmienny === 'boolean' ? d : null;
+  el.korzen.hidden = !opisKorzenia;
+  if (!opisKorzenia) return;
+  el.korzenSciezka.textContent = d.korzenOpis;
+  el.korzenSzuflada.textContent = tl('korzen.szuflada', { sciezka: d.szufladaOpis });
+  el.btnKorzen.hidden = !d.korzenZmienny;
+  el.korzenBlokada.hidden = d.korzenZmienny;
+  if (!d.korzenZmienny) { el.korzenBlokada.textContent = tl(`korzen.blokada-${d.korzenBlokada}`); el.korzenWpis.hidden = true; }
+}
+function pokazWpisKorzenia() {
+  el.korzenWpis.hidden = false;
+  if (!el.korzenPole.value) el.korzenPole.value = opisKorzenia.korzenOpis;
+  el.korzenPole.focus(); el.korzenPole.select();
+}
+// Zmiana folderu głównego zmienia miejsce wszystkich ścieżek, więc otwarty tekst jest najpierw
+// zapisywany, a po zmianie strona wczytuje się od nowa i mówi, gdzie co teraz leży.
+async function ustawKorzen(sciezka) {
+  if (!(await bezpiecznieOdloz())) return;
+  try {
+    const r = await fetch('/api/korzen', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ sciezka }) });
+    const d = await r.json();
+    if (!r.ok) throw bladSerwera(r, d);
+    if (d.korzen === stan.korzen) { el.korzenWpis.hidden = true; pokazKorzen(d); return; }
+    try { sessionStorage.setItem('maszynopis-nowy-korzen', JSON.stringify({ dawnaSzuflada: d.dawnaSzuflada || '' })); } catch { /* strona wczyta się bez komunikatu */ }
+    location.reload();
+  } catch (e) {
+    komunikat(tl('korzen.blad', { blad: opisBledu(e) }), [], 9000);
+  }
+}
+el.btnKorzen.addEventListener('click', async () => {
+  if (!opisKorzenia.oknoWyboru) { pokazWpisKorzenia(); return; }
+  el.btnKorzen.disabled = true;
+  try {
+    const r = await fetch('/api/wybierz-folder', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ jezyk: jakiJezyk() }) });
+    const d = await r.json();
+    if (!r.ok) throw bladSerwera(r, d);
+    if (d.sciezka) await ustawKorzen(d.sciezka);
+  } catch (e) {
+    // okno systemu się nie otworzyło: zostaje wpisanie ścieżki
+    if (e.klucz !== 'blad.wybor-trwa') pokazWpisKorzenia();
+    komunikat(tl('korzen.blad', { blad: opisBledu(e) }), [], 9000);
+  } finally {
+    el.btnKorzen.disabled = false;
+  }
+});
+el.btnKorzenUstaw.addEventListener('click', () => { if (el.korzenPole.value.trim()) ustawKorzen(el.korzenPole.value); });
+el.korzenPole.addEventListener('keydown', (e) => {
+  if (e.key === 'Enter') { e.preventDefault(); if (el.korzenPole.value.trim()) ustawKorzen(el.korzenPole.value); }
+});
+// Po zmianie folderu głównego strona wczytała się od nowa: jeden komunikat mówi, gdzie co leży.
+function powiedzONowymKorzeniu(serwer) {
+  let zapis = null;
+  try { zapis = sessionStorage.getItem('maszynopis-nowy-korzen'); sessionStorage.removeItem('maszynopis-nowy-korzen'); } catch { /* bez komunikatu */ }
+  if (!zapis || !serwer) return;
+  let dawna = '';
+  try { dawna = JSON.parse(zapis).dawnaSzuflada || ''; } catch { /* sam komunikat o folderze */ }
+  const zdania = [tl('korzen.zmieniony', { korzen: serwer.korzenOpis, szuflada: serwer.szufladaOpis })];
+  if (dawna) zdania.push(tl('korzen.dawna-szuflada', { sciezka: dawna }));
+  komunikat(zdania.join(' '), [{ etykieta: tl('korzen.dobrze'), akcja: () => {} }]);
 }
 
 // ---------- raport o dźwięku

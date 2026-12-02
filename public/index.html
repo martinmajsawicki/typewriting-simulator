@@ -98,6 +98,20 @@
     <label class="pole-wyboru"><input type="checkbox" data-widok="wyrzuc"> <span data-t="widok.wyrzuc"></span></label>
     <label class="pole-wyboru"><input type="checkbox" data-widok="typ"> <span data-t="widok.typ"></span></label>
     <label class="pole-wyboru"><input type="checkbox" data-widok="drukuj"> <span data-t="widok.drukuj"></span></label>
+    <!-- Folder główny: miejsce, wewnątrz którego wybiera się foldery projektów. Część pokazuje się,
+         gdy serwer o nim mówi; przycisk otwiera systemowe okno wyboru folderu, a tam, gdzie takiego
+         okna nie ma, odsłania pole na wpisanie ścieżki. -->
+    <section id="korzen" hidden>
+      <h2 data-t="korzen.tytul"></h2>
+      <p id="korzen-sciezka"></p>
+      <p class="podpowiedz" id="korzen-szuflada"></p>
+      <p class="podpowiedz" id="korzen-blokada" hidden></p>
+      <button id="btn-korzen" type="button" data-t="korzen.zmien"></button>
+      <div id="korzen-wpis" hidden>
+        <input id="korzen-pole" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" data-t-placeholder="korzen.pole" data-t-aria="korzen.pole">
+        <button id="btn-korzen-ustaw" type="button" data-t="korzen.ustaw"></button>
+      </div>
+    </section>
     <!-- podpis na samym dole ustawień: nazwa aplikacji, autor i odnośnik do jego profilu -->
     <p id="podpis"><span>Typewriting Simulator · Marcin Sawicki</span>
       <a href="https://www.linkedin.com/in/msawicki/" target="_blank" rel="noopener" data-t="podpis.linkedin"></a></p>

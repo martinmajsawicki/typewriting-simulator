@@ -48,7 +48,9 @@ Pusty wiersz zawsze rozdziela akapity.
 
 ## Gdzie leżą teksty
 
-Tekst powstaje w folderze projektu, nad którym akurat pracujesz. Folderem projektu może być każdy folder wewnątrz folderu głównego, wskazanego polem `root` w pliku `config.json`. Teksty bez projektu trafiają do szuflady, czyli do folderu z pola `textsFolder`.
+Tekst powstaje w folderze projektu, nad którym akurat pracujesz. Folderem projektu może być każdy folder wewnątrz folderu głównego. Teksty bez projektu trafiają do szuflady.
+
+Folder główny wybiera się w ustawieniach, w części „Folder główny”. Przycisk „Zmień…” otwiera na Macu systemowe okno wyboru folderu, a na innych systemach pole na pełną ścieżkę. Aplikacja zapisuje wybór w pliku `config.json` (pole `root`, a dla szuflady pole `textsFolder`). Po zmianie szuflada zostaje tam, gdzie była, jeśli leży w nowym folderze głównym. W innym wypadku staje się nią folder `Typewriting Simulator` w nowym folderze głównym, a teksty z dawnej szuflady zostają na dysku tam, gdzie były. Lista tekstów idzie za plikami: teksty, które leżą także w nowym folderze głównym, zostają na liście, a pozostałe wracają na nią, gdy folder główny znowu je obejmie. Gdy folder główny podaje polecenie, którym uruchomiono aplikację, w ustawieniach się go nie zmienia.
 
 - **Folder trzyma się, dopóki go nie zmienisz.** Nowa kartka powstaje w tym samym folderze co poprzednia. Aplikacja po starcie wraca do ostatnio pisanego tekstu razem z jego folderem.
 - **Wybór folderu.** Przycisk z nazwą folderu w pasku otwiera pole szukania. Wystarczy wpisać fragment nazwy, na przykład „blog” albo „ksiazka” (bez polskich znaków też działa), wybrać strzałkami i zatwierdzić Enterem. Przed wpisaniem czegokolwiek lista pokazuje ostatnio używane foldery.
@@ -61,7 +63,7 @@ Przycisk „Teksty” pokazuje najpierw ostatnio pisane teksty ze wszystkich fol
 
 ## Pasek i ustawienia
 
-Pasek sterowania wygląda jak obudowa maszyny: ma kolor jej lakieru, przyciski są ciemnymi, lekko wypukłymi klawiszami, a wybrany tryb jest jedynym czerwonym klawiszem. Pod klawiszami jest wiersz danych z nazwą pliku, stanem zapisu i licznikami. Przycisk „Ustawienia” otwiera dźwięk, głośność, powrót karetki, pełny ekran, czcionkę, język i część „Widok”. Ustawienia zapamiętuje przeglądarka.
+Pasek sterowania wygląda jak obudowa maszyny: ma kolor jej lakieru, przyciski są ciemnymi, lekko wypukłymi klawiszami, a wybrany tryb jest jedynym czerwonym klawiszem. Pod klawiszami jest wiersz danych z nazwą pliku, stanem zapisu i licznikami. Przycisk „Ustawienia” otwiera dźwięk, głośność, powrót karetki, pełny ekran, czcionkę, język, część „Widok” i folder główny. Ustawienia zapamiętuje przeglądarka.
 
 - **Dźwięk.** Ustawienie ma trzy pozycje. „Wszystko” gra każde uderzenie. „Dzwonek i karetka” jest przeznaczone do pisania na głośnej klawiaturze mechanicznej, która sama daje dźwięk klawiszy. „Cisza” wyłącza dźwięk.
 - **Czcionka.** Pole ma pięć krojów, a szósty pojawia się po dodaniu jego pliku. Świeżo postawiona aplikacja pisze krojem Coslinum 52. Wszystkie kroje opisuje [`KROJE.md`](KROJE.md).

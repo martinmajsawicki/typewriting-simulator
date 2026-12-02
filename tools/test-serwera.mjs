@@ -288,6 +288,117 @@ try {
     trzeci.kill();
   }
 
+  // ---------- folder główny zmieniany w trakcie pracy (panel ustawień). Serwer czyta próbny plik
+  // ustawień wskazany parametrem --config, z dawnymi polskimi nazwami pól, i sam go przepisuje.
+  await new Promise((r) => { setTimeout(r, 400); });
+  const baza = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), 'maszynopis-proba-')));
+  const pierwszy = path.join(baza, 'pierwszy'); const drugi = path.join(baza, 'drugi');
+  fs.mkdirSync(path.join(pierwszy, 'szuflada'), { recursive: true });
+  fs.mkdirSync(path.join(pierwszy, 'projekt'));
+  fs.mkdirSync(drugi);
+  const plikUstawien = path.join(baza, 'ustawienia.json');
+  fs.writeFileSync(plikUstawien, JSON.stringify({ korzen: pierwszy, folderTekstow: path.join(pierwszy, 'szuflada'), pomijane: ['archiwum'] }));
+  const ustawieniaTeraz = () => JSON.parse(fs.readFileSync(plikUstawien, 'utf8'));
+  const czwarty = spawn(process.execPath, [path.join(KAT, 'server.js'), '--port', String(PORT), '--config', plikUstawien,
+    '--state', path.join(baza, 'stan.json'), '--language', 'en'], { stdio: 'ignore' });
+  try {
+    for (let i = 0; ; i++) {
+      try { if ((await wyslij('/api/zdrowie')).d.korzen === pierwszy) break; } catch { /* serwer jeszcze wstaje */ }
+      if (i > 50) throw new Error('czwarty serwer próbny nie wstał');
+      await new Promise((r) => { setTimeout(r, 100); });
+    }
+    ({ d } = await wyslij('/api/stan'));
+    assert.deepEqual([d.korzenZmienny, d.korzenBlokada, d.szuflada], [true, null, 'szuflada']);
+    ({ d } = await wyslij('/api/nowy', { folder: 'projekt', tresc: 'Tekst w folderze projektu ma pięć słów\n' }));
+    const wProjekcie = d.nazwa;
+    ({ d } = await wyslij('/api/nowy', { folder: 'szuflada', tresc: 'Luźna kartka w szufladzie\n' }));
+    const wSzufladzie = d.nazwa;
+    const napisane = await dzis();
+    assert.ok(napisane > 0);
+
+    // zła ścieżka niczego nie zmienia
+    ({ kod, d } = await wyslij('/api/korzen', { sciezka: 'wzgledna/sciezka' }));
+    assert.deepEqual([kod, d.klucz], [400, 'zly-korzen']);
+    ({ kod, d } = await wyslij('/api/korzen', { sciezka: path.join(baza, 'nie-ma') }));
+    assert.deepEqual([kod, d.klucz], [404, 'brak-folderu']);
+    ({ kod, d } = await wyslij('/api/korzen', { sciezka: plikUstawien }));
+    assert.deepEqual([kod, d.klucz], [400, 'nie-folder']);
+    assert.equal(ustawieniaTeraz().korzen, pierwszy);
+
+    // żądanie ze strony otwartej pod innym portem tego komputera albo pod obcym adresem jest odrzucane,
+    // a to samo żądanie ze strony aplikacji przechodzi do zwykłego sprawdzania ścieżki
+    const zObcejStrony = (origin) => fetch(`${ADRES}/api/korzen`, { method: 'POST',
+      headers: { 'Content-Type': 'application/json', Origin: origin }, body: JSON.stringify({ sciezka: drugi }) }).then((r) => r.status);
+    assert.equal(await zObcejStrony('http://localhost:9999'), 403);
+    assert.equal(await zObcejStrony('https://example.com'), 403);
+    assert.equal(await zObcejStrony('null'), 403);
+    assert.equal(ustawieniaTeraz().korzen, pierwszy, 'obce żądanie nie zmieniło folderu głównego');
+    assert.equal(await fetch(`${ADRES}/api/korzen`, { method: 'POST', headers: { 'Content-Type': 'application/json', Origin: ADRES },
+      body: JSON.stringify({ sciezka: 'wzgledna' }) }).then((r) => r.status), 400);
+
+    // inny folder główny: szuflada powstaje w jego wnętrzu, plik ustawień zachowuje nazwy pól i resztę treści
+    ({ kod, d } = await wyslij('/api/korzen', { sciezka: drugi }));
+    assert.equal(kod, 200);
+    assert.deepEqual([d.korzen, d.szuflada, d.folder, d.ostatni], [drugi, 'Typewriting Simulator', 'Typewriting Simulator', null]);
+    assert.equal(d.dawnaSzuflada, path.join(pierwszy, 'szuflada'));
+    assert.deepEqual(ustawieniaTeraz(), { korzen: drugi, folderTekstow: path.join(drugi, 'Typewriting Simulator'), pomijane: ['archiwum'] });
+    assert.equal((await wyslij('/api/zdrowie')).d.korzen, drugi);
+    assert.equal(await dzis(), napisane, 'licznik dnia zostaje po zmianie folderu głównego');
+    ({ d } = await wyslij('/api/teksty'));
+    assert.deepEqual([d.teksty.length, d.ostatnie.length], [0, 0]);
+    ({ kod, d } = await wyslij('/api/nowy', { folder: 'Typewriting Simulator', tresc: 'Kartka w nowym miejscu\n' }));
+    assert.equal(kod, 200);
+    const wDrugim = d.nazwa;
+    assert.ok(fs.existsSync(path.join(drugi, 'Typewriting Simulator', wDrugim)), 'serwer sam założył nową szufladę');
+    ({ d } = await wyslij('/api/foldery?q=projekt'));
+    assert.deepEqual(d.foldery, [], 'spis folderów należy do nowego folderu głównego');
+
+    // powrót: szuflada wraca na dawne miejsce, a spis tekstów pamięta oba teksty
+    ({ kod, d } = await wyslij('/api/korzen', { sciezka: `${pierwszy}/` }));
+    assert.deepEqual([kod, d.korzen, d.szuflada], [200, pierwszy, 'szuflada']);
+    assert.deepEqual(d.ostatni, { folder: 'szuflada', nazwa: wSzufladzie }, 'ostatnio pisany tekst wraca razem z folderem głównym');
+    assert.deepEqual(ustawieniaTeraz(), { korzen: pierwszy, folderTekstow: path.join(pierwszy, 'szuflada'), pomijane: ['archiwum'] });
+    ({ d } = await wyslij('/api/teksty?folder=projekt'));
+    assert.deepEqual(d.teksty.map((t) => t.nazwa), [wProjekcie]);
+    assert.deepEqual(d.ostatnie.map((t) => `${t.folder}/${t.nazwa}`).sort(), [`projekt/${wProjekcie}`, `szuflada/${wSzufladzie}`].sort());
+    ({ d } = await wyslij('/api/foldery?q=projekt'));
+    assert.deepEqual(d.foldery.map((f) => f.folder), ['projekt']);
+
+    // folder nadrzędny obejmuje oba: szuflada zostaje, gdzie była, a wpisy dostają dłuższe ścieżki
+    ({ kod, d } = await wyslij('/api/korzen', { sciezka: baza }));
+    assert.deepEqual([kod, d.korzen, d.szuflada, d.dawnaSzuflada], [200, baza, 'pierwszy/szuflada', null]);
+    assert.deepEqual(ustawieniaTeraz(), { korzen: baza, folderTekstow: path.join(pierwszy, 'szuflada'), pomijane: ['archiwum'] });
+    ({ d } = await wyslij('/api/teksty'));
+    assert.deepEqual(d.ostatnie.map((t) => `${t.folder}/${t.nazwa}`).sort(),
+      [`pierwszy/projekt/${wProjekcie}`, `pierwszy/szuflada/${wSzufladzie}`, `drugi/Typewriting Simulator/${wDrugim}`].sort());
+    assert.equal(await dzis(), napisane + 4, 'słowa napisane w obu folderach głównych liczą się razem');
+    // tekst otwarty spod nowej ścieżki zapisuje się i liczy dalej od swojej liczby słów
+    ({ d } = await wyslij(`/api/tekst?folder=${encodeURIComponent('pierwszy/projekt')}&nazwa=${encodeURIComponent(wProjekcie)}`));
+    ({ kod, d } = await wyslij('/api/zapisz', { folder: 'pierwszy/projekt', nazwa: wProjekcie, tresc: `${d.tresc}i dwa\n`, wersja: d.wersja }));
+    assert.deepEqual([kod, d.dzis], [200, napisane + 6]);
+  } finally {
+    czwarty.kill();
+  }
+
+  // serwer uruchomiony z folderem głównym w poleceniu nie zmienia go z panelu
+  await new Promise((r) => { setTimeout(r, 400); });
+  const piaty = spawn(process.execPath, [path.join(KAT, 'server.js'), '--port', String(PORT), '--config', plikUstawien, '--root', pierwszy,
+    '--texts', path.join(pierwszy, 'szuflada'), '--state', path.join(baza, 'stan-2.json'), '--language', 'en'], { stdio: 'ignore' });
+  try {
+    for (let i = 0; ; i++) {
+      try { if ((await wyslij('/api/zdrowie')).d.korzen === pierwszy) break; } catch { /* serwer jeszcze wstaje */ }
+      if (i > 50) throw new Error('piąty serwer próbny nie wstał');
+      await new Promise((r) => { setTimeout(r, 100); });
+    }
+    ({ d } = await wyslij('/api/stan'));
+    assert.deepEqual([d.korzenZmienny, d.korzenBlokada], [false, 'polecenie']);
+    ({ kod, d } = await wyslij('/api/korzen', { sciezka: drugi }));
+    assert.deepEqual([kod, d.klucz], [409, 'korzen-z-polecenia']);
+    assert.equal(ustawieniaTeraz().korzen, baza, 'plik ustawień został nietknięty');
+  } finally {
+    piaty.kill();
+  }
+
   console.log(`Serwer: wszystkie próby przeszły. Folder próbny: ${korzen}`);
 } finally {
   serwer.kill();

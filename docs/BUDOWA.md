@@ -31,10 +31,10 @@ Nazwy plików, pól ustawień i komentarze w kodzie są po polsku.
 Wszystkie trzy próby naraz uruchamia `npm test`.
 
 - `node tools/test-modelu.mjs` sprawdza funkcje tekstu: zawijanie, skreślanie i czystopis.
-- `node tools/test-serwera.mjs` sprawdza serwer na folderze tymczasowym: zakładanie, zapis i przenoszenie tekstu.
+- `node tools/test-serwera.mjs` sprawdza serwer na folderze tymczasowym: zakładanie, zapis i przenoszenie tekstu oraz zmianę folderu głównego.
 - `node tools/test-jezyka.mjs` sprawdza słownik: obie wersje każdego napisu, klucze użyte w kodzie i to, czy wszystkie napisy strony pochodzą ze słownika.
 
-Do prób bez dotykania prawdziwych tekstów serwer przyjmuje inny folder główny, inną szufladę, inny plik pamięci i inny port (`--root`, `--texts`, `--state`, `--port`). Samo `--texts` daje pracę w jednym folderze:
+Do prób bez dotykania prawdziwych tekstów serwer przyjmuje inny folder główny, inną szufladę, inny plik pamięci, inny plik ustawień i inny port (`--root`, `--texts`, `--state`, `--config`, `--port`). Folder główny podany w poleceniu nie zmienia się z panelu ustawień, więc próba tej zmiany wymaga własnego pliku ustawień (`--config`) bez `--root` i `--texts`. Samo `--texts` daje pracę w jednym folderze:
 
 ```bash
 node server.js --port 4751 --texts /sciezka/do/folderu/probnego
@@ -69,6 +69,7 @@ Strona bierze język z przeglądarki albo z pola „Język / Language” w ustaw
 
 - Spis tekstów napisanych w aplikacji, typ każdego tekstu i liczbę słów napisanych każdego dnia trzyma `stan.json`. Słowa dnia liczy serwer przy każdym zapisie, więc wynik nie zależy od przeglądarki, a minione dni zostają w pamięci jako sama liczba.
 - Typ tekstu jest zapamiętany w `stan.json`, a nie w pliku `.md`, i wędruje razem z tekstem przy przenoszeniu do innego folderu.
+- Folder główny zmienia się w trakcie pracy serwera (`POST /api/korzen`). Serwer zapisuje wtedy plik ustawień, przelicza szufladę i kosz, porzuca spis folderów i przenosi pamięć: ścieżki w `stan.json` są zapisane względem folderu głównego, więc wpisy leżące w nowym folderze głównym dostają nowe ścieżki, a pozostałe przechodzą do pola `poza` z pełnymi ścieżkami. Pole `szuflady` pamięta, gdzie była szuflada przy każdym folderze głównym, który był już w użyciu. Systemowe okno wyboru folderu otwiera osobny proces (`POST /api/wybierz-folder`, tylko macOS).
 - Strona sprawdza przy starcie wersję serwera. Jeżeli serwer jest starszy niż strona, zapis jest wstrzymany do ponownego uruchomienia serwera. Nowo uruchomiony serwer sam prosi starszą kopię o zakończenie i zajmuje jej miejsce.
 
 ## Pomysły na później

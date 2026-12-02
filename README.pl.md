@@ -69,9 +69,11 @@ Powstaje `~/Applications/Typewriting Simulator.app` z własną ikoną. Otwiera s
 
 ### Własne foldery
 
-Bez ustawień aplikacja niczego nie zakłada poza własnym folderem. Żeby pisać do swoich folderów zamiast do `texts/`, skopiuj `config.example.json` pod nazwą `config.json` i wpisz własne ścieżki. Ścieżka może być pełna, liczona od folderu aplikacji albo zaczynać się od `~/`, czyli od folderu domowego.
+Bez ustawień aplikacja niczego nie zakłada poza własnym folderem i pisze do `texts/`. Żeby pisać do swoich folderów, otwórz „Ustawienia” i naciśnij „Zmień…” w części „Folder główny”. Na Macu otwiera się systemowe okno wyboru folderu, a na innych systemach wpisujesz pełną ścieżkę folderu. Folder główny to ten, wewnątrz którego wybierasz foldery projektów, na przykład `~/Documents`, i poza nim aplikacja niczego nie zapisuje. Teksty bez projektu trafiają do szuflady, czyli do folderu `Typewriting Simulator` w folderze głównym.
 
-- `root` to folder główny, wewnątrz którego wybierasz foldery projektów, na przykład `~/Documents`. Poza nim aplikacja niczego nie zapisuje.
+Aplikacja zapisuje ten wybór w pliku `config.json` we własnym folderze. Ten plik można też napisać ręcznie: skopiuj `config.example.json` pod nazwą `config.json` i wpisz własne ścieżki. Ścieżka może być pełna, liczona od folderu aplikacji albo zaczynać się od `~/`, czyli od folderu domowego.
+
+- `root` to folder główny.
 - `textsFolder` to szuflada na teksty bez projektu. Musi leżeć w folderze głównym.
 - `browser` to program, w którym otwiera się aplikacja, na przykład `"Safari"`. Pusta wartość oznacza domyślną przeglądarkę systemu.
 - `port` to port serwera lokalnego.

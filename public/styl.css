@@ -269,6 +269,18 @@ label { display: inline-flex; align-items: center; gap: 6px; color: #a89e8c; }
   font: inherit; width: 72px; color: var(--druk); background: var(--pole); border: 1px solid var(--pole-brzeg); border-radius: 13px; padding: 4px 10px;
 }
 
+/* folder główny: ścieżka na jasnej tabliczce, pod nią miejsce szuflady i mały klawisz zmiany */
+#korzen { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; margin-top: 6px; padding-top: 12px; border-top: 1px solid var(--lakier-cien); box-shadow: inset 0 1px 0 #ffffff30; }
+#korzen[hidden], #korzen [hidden] { display: none; }
+#korzen p { margin: 0; overflow-wrap: anywhere; }
+#korzen-sciezka { align-self: stretch; padding: 5px 10px; border-radius: 4px; color: var(--druk); background: var(--pole); border: 1px solid var(--pole-brzeg); box-shadow: inset 0 1px 2px #00000030; }
+#korzen .podpowiedz { color: var(--druk-cichy); font-size: 11.5px; }
+#korzen-wpis { align-self: stretch; display: flex; align-items: center; gap: 8px; }
+#korzen-pole { flex: 1; min-width: 0; font: inherit; color: var(--druk); background: var(--pole); border: 1px solid var(--pole-brzeg); border-radius: 13px; padding: 4px 10px; }
+#korzen-pole:focus { border-color: var(--druk); outline: none; }
+#korzen-pole::placeholder { color: var(--druk-cichy); opacity: .8; }
+#korzen button:disabled { opacity: .55; cursor: default; }
+
 /* podpis na dole ustawień: nazwa i autor jak napis na tabliczce znamionowej, obok odnośnik */
 #podpis {
   display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 12px;
@@ -514,15 +526,15 @@ body.korekta #korekta { display: block; }
     radial-gradient(circle at 35% 30%, #eef1e6 0, #a3a896 50%, #6a6f60 100%);
   box-shadow: 0 1px 0 #ffffff59, 0 0 0 1px #4d524680;
 }
-#komunikat button {
+#komunikat button, #korzen button {
   flex: none; height: 24px; padding: 0 12px 1px; border: 0; border-radius: 12px; white-space: nowrap;
   font: 500 11.5px/1 var(--napisy); letter-spacing: .03em; color: var(--znak);
   background: linear-gradient(180deg, var(--klawisz-wierzch) 0, var(--klawisz) 46%, var(--klawisz-przod) 78%, var(--klawisz-przod) 100%);
   box-shadow: inset 0 1px 0 #7c8a9466, inset 0 -1px 1px #000000a0, 0 1px 0 #00000055, 0 2px 3px #2a2f2466;
   transition: transform 60ms ease-out, filter 120ms;
 }
-#komunikat button:hover { filter: brightness(1.12); }
-#komunikat button:active { transform: translateY(1px); filter: brightness(.9); }
+#komunikat button:hover, #korzen button:hover:not(:disabled) { filter: brightness(1.12); }
+#komunikat button:active, #korzen button:active:not(:disabled) { transform: translateY(1px); filter: brightness(.9); }
 #komunikat button:focus-visible { outline: 2px solid var(--druk); outline-offset: 2px; }
 /* nieudany zapis: czerwona tabliczka tuż pod linią pisania */
 #komunikat.alarm {

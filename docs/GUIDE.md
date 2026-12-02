@@ -48,7 +48,9 @@ An empty line always separates paragraphs.
 
 ## Where your texts live
 
-A text is created in the project folder you are working in. Any folder inside the root folder can be a project folder; it is set by the `root` key in `config.json`. Texts that belong to no project go to the drawer, the folder set by the `textsFolder` key.
+A text is created in the project folder you are working in. Any folder inside the root folder can be a project folder. Texts that belong to no project go to the drawer.
+
+The root folder is chosen in the settings, in the *Root folder* part. *Change…* opens the system folder chooser on a Mac and a field for the full path on other systems. The app writes the choice to `config.json` (the `root` key, and `textsFolder` for the drawer). After a change the drawer stays where it was if it lies inside the new root folder. Otherwise it becomes the folder `Typewriting Simulator` inside the new root folder, and the texts from the previous drawer stay on disk where they were. The list of texts follows the files: texts that also lie inside the new root folder stay on the list, and the others come back when the root folder covers them again. When the root folder is given in the command that starts the app, it cannot be changed in the settings.
 
 - **The folder stays until you change it.** A new sheet is created in the same folder as the previous one. When the app starts, it returns to the text you wrote last, together with its folder.
 - **Choosing a folder.** The button with the folder name in the bar opens a search field. Type a fragment of the name, pick with the arrow keys and confirm with Enter. Before you type anything, the list shows the folders used recently.
@@ -61,7 +63,7 @@ The *Texts* button shows the texts written recently in all folders, and below th
 
 ## The control bar and the settings
 
-The control bar looks like the body of the machine: it has the colour of its enamel, the buttons are dark, slightly convex keys, and the selected mode is the one red key. Below the keys there is a data row with the file name, the save status and the counters. The *Settings* button opens the sound, the volume, the carriage return, full screen, the font, the language and the *View* part. The settings are remembered by the browser.
+The control bar looks like the body of the machine: it has the colour of its enamel, the buttons are dark, slightly convex keys, and the selected mode is the one red key. Below the keys there is a data row with the file name, the save status and the counters. The *Settings* button opens the sound, the volume, the carriage return, full screen, the font, the language, the *View* part and the root folder. The settings are remembered by the browser.
 
 - **Sound.** The setting has three positions. *Everything* plays every keystroke. *Bell and carriage return* is meant for typing on a loud mechanical keyboard, which gives the key sound itself. *Silence* turns the sound off.
 - **Font.** The field offers five typefaces, and a sixth appears once you add its file. A fresh installation types in Coslinum 52. All of them are described in [`KROJE.md`](KROJE.md).

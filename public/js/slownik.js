@@ -189,6 +189,32 @@ export const NAPISY = {
   'ustawienia.czcionka': ['Czcionka', 'Font'],
   'ustawienia.jezyk-auto': ['jak w przeglądarce', 'same as the browser'],
 
+  // ---------- folder główny w ustawieniach
+  'korzen.tytul': ['Folder główny', 'Root folder'],
+  'korzen.szuflada': ['Teksty bez projektu trafiają do {sciezka}', 'Texts without a project go to {sciezka}'],
+  'korzen.zmien': ['Zmień…', 'Change…'],
+  'korzen.pole': ['Pełna ścieżka folderu', 'Full path of the folder'],
+  'korzen.ustaw': ['Ustaw', 'Set'],
+  'korzen.blokada-polecenie': [
+    'Ten folder wskazuje polecenie, którym uruchomiono aplikację, więc tutaj się go nie zmienia.',
+    'This folder is set by the command that started the app, so it cannot be changed here.',
+  ],
+  'korzen.blokada-ustawienia': [
+    'Pliku ustawień nie da się odczytać, więc aplikacja go nie nadpisuje. Popraw plik i uruchom aplikację ponownie.',
+    'The settings file cannot be read, so the app does not overwrite it. Fix the file and start the app again.',
+  ],
+  'korzen.okno-wyboru': [
+    'Wybierz folder główny. Foldery projektów wybiera się potem w jego wnętrzu.',
+    'Choose the root folder. Project folders are then picked inside it.',
+  ],
+  'korzen.zmieniony': [
+    'Folder główny to teraz {korzen}. Teksty bez projektu trafiają do {szuflada}.',
+    'The root folder is now {korzen}. Texts without a project go to {szuflada}.',
+  ],
+  'korzen.dawna-szuflada': ['Teksty z dawnej szuflady zostają w {sciezka}.', 'Texts from the previous drawer stay in {sciezka}.'],
+  'korzen.dobrze': ['Dobrze', 'OK'],
+  'korzen.blad': ['Nie udało się zmienić folderu głównego: {blad}', 'Could not change the root folder: {blad}'],
+
   // ---------- druk
   'druk.podpowiedz': [
     'W oknie drukowania wyłącz nagłówki i stopki. Inaczej przeglądarka dopisze na kartce datę i adres strony.',
@@ -258,6 +284,11 @@ export const NAPISY = {
   'blad.zly-typ': ['Zły typ tekstu', 'wrong text type'],
   'blad.brak-kosza': ['Kosz jest niedostępny, bo szuflada leży poza folderem głównym', 'the basket is unavailable, because the drawer lies outside the root folder'],
   'blad.juz-w-koszu': ['Ten tekst już leży w koszu', 'this text is already in the basket'],
+  'blad.zly-korzen': ['Folder główny trzeba podać pełną ścieżką', 'the root folder must be given as a full path'],
+  'blad.korzen-z-polecenia': ['Folder główny wskazuje polecenie uruchomienia', 'the root folder is set by the start command'],
+  'blad.ustawienia-nieczytelne': ['Pliku ustawień {plik} nie da się odczytać', 'the settings file {plik} cannot be read'],
+  'blad.brak-okna-wyboru': ['Okno wyboru folderu jest niedostępne, wpisz ścieżkę', 'the folder chooser is unavailable, type the path'],
+  'blad.wybor-trwa': ['Okno wyboru folderu jest już otwarte', 'the folder chooser is already open'],
   'blad.nieznane': ['Nieznane polecenie', 'unknown command'],
 
   // ---------- okno terminala serwera
@@ -275,8 +306,8 @@ export const NAPISY = {
   ],
   'konsola.port-zajety': ['Port {port} jest zajęty przez inny program. Zmień "port" w config.json.', 'Port {port} is used by another program. Change "port" in config.json.'],
   'konsola.korzen-zmieniony': [
-    'Folder główny zmienił się z {stary} na {nowy}, więc spis tekstów zaczyna się od nowa.',
-    'The root folder changed from {stary} to {nowy}, so the list of texts starts from scratch.',
+    'Folder główny zmienił się z {stary} na {nowy}. Spis tekstów obejmuje te, które leżą w nowym.',
+    'The root folder changed from {stary} to {nowy}. The list of texts covers those that lie in the new one.',
   ],
   'konsola.stan-niezapisany': ['Nie zapisano pamięci aplikacji: {blad}', 'The app memory was not saved: {blad}'],
   'konsola.folder-poza': ['Folder {folder} leży poza {korzen}, więc zostaje bieżący.', 'The folder {folder} lies outside {korzen}, so the current one stays.'],

@@ -44,7 +44,7 @@ Without Git, use the *Code* button and then *Download ZIP* on the repository pag
 
 The command starts a local server at `http://localhost:4750` and opens the app in the browser. You see a sheet of paper above a typewriter platen. After the first few words, a file with your text appears in the `texts/` folder next to the code.
 
-The interface and the command-line options are in English. File names, most configuration keys and comments in the code are in Polish, because the app began as the author's private tool.
+The interface, the command-line options and the settings file are in English. File names and comments in the code are in Polish, because the app began as the author's private tool.
 
 ### Installing with an AI assistant
 
@@ -71,10 +71,12 @@ This builds `~/Applications/Typewriting Simulator.app` with its own icon. You op
 
 ### Your own folders
 
-Out of the box the app creates nothing outside its own folder. To write into your own folders instead of `texts/`, copy `config.example.json` to `config.json` and put in your paths. A path may be absolute, relative to the app folder, or start with `~/` for your home folder.
+Out of the box the app creates nothing outside its own folder and writes to `texts/`. To write into your own folders, open *Settings* and press *Change…* under *Root folder*. On a Mac this opens the system folder chooser; on other systems you type the full path of the folder. The root folder is the one inside which you pick project folders, for example `~/Documents`, and the app never writes outside it. Texts that belong to no project go to the drawer, a folder named `Typewriting Simulator` inside the root folder.
 
-- `root` is the folder inside which you pick project folders, for example `~/Documents`. The app never writes outside it.
-- `textsFolder` is the drawer for texts that belong to no project. It must lie inside the root.
+The app keeps this choice in `config.json` in its own folder. You can also write that file by hand: copy `config.example.json` to `config.json` and put in your paths. A path may be absolute, relative to the app folder, or start with `~/` for your home folder.
+
+- `root` is the root folder.
+- `textsFolder` is the drawer for texts that belong to no project. It must lie inside the root folder.
 - `browser` is the program the app opens in, for example `"Safari"`. Leave it empty for the system default.
 - `port` is the port of the local server.
 
