@@ -4,9 +4,9 @@
 
 ![A sheet typed in Coslinum 52: uneven ink, slightly different impressions of the same letter](coslinum-52.jpg)
 
-## The six choices
+## The choices
 
-The *Font* field in *Settings* offers six typefaces. Three come from font files in `public/look/`, three are system fonts.
+The *Font* field in *Settings* offers five typefaces out of the box. Two come from font files in `public/look/`, three are system fonts. A sixth one, Olivetti Lettera 22, appears in the field once you add its file.
 
 | Typeface | Where it comes from | In this repository | Licence |
 |---|---|---|---|
@@ -15,7 +15,7 @@ The *Font* field in *Settings* offers six typefaces. Three come from font files 
 | Special Elite | by Brian J. Bonislawsky (Astigmatic), copied without changes | yes | Apache 2.0 |
 | Courier, Courier New, PT Mono | fonts that come with macOS | system fonts | belong to the system |
 
-A fresh installation types in Coslinum 52. The file of the Olivetti face is not part of the repository, so that choice shows Courier until you add the file. To add it, download the archive from https://www.dafont.com/zai-olivetti-lettera-22-typewriter.font, put it in `look-source/` and run `python3 tools/look/przygotuj.py look-source public/look` (needs Python with Pillow and numpy).
+A fresh installation types in Coslinum 52. The Olivetti Lettera 22 typeface also looks very good on the sheet, and we recommend it for private use. Its file is not part of the repository, so the choice appears in the *Font* field only after you add the file. To add it, download the archive from https://www.dafont.com/zai-olivetti-lettera-22-typewriter.font, put it in `look-source/` and run `python3 tools/look/przygotuj.py look-source public/look` (needs Python with Pillow and numpy).
 
 ## Coslinum 52
 
@@ -61,9 +61,9 @@ Special Elite is a typewriter face modelled by its author on the types of Smith 
 
 # Kroje pisma po polsku
 
-## Sześć pozycji do wyboru
+## Pozycje do wyboru
 
-Pole „Czcionka” w ustawieniach ma sześć krojów. Trzy pochodzą z plików w folderze `public/look/`, a trzy są czcionkami systemu.
+Pole „Czcionka” w ustawieniach ma od razu pięć krojów. Dwa pochodzą z plików w folderze `public/look/`, a trzy są czcionkami systemu. Szósty, Olivetti Lettera 22, pojawia się w polu po dodaniu jego pliku.
 
 | Krój | Skąd pochodzi | W repozytorium | Licencja |
 |---|---|---|---|
@@ -72,7 +72,7 @@ Pole „Czcionka” w ustawieniach ma sześć krojów. Trzy pochodzą z plików 
 | Special Elite | autor Brian J. Bonislawsky (Astigmatic), kopia bez zmian | tak | Apache 2.0 |
 | Courier, Courier New, PT Mono | czcionki dostarczane z macOS | czcionki systemu | należą do systemu |
 
-Świeżo postawiona aplikacja pisze krojem Coslinum 52. Pliku kroju Olivetti nie ma w repozytorium, więc ta pozycja pokazuje Couriera, dopóki nie dodasz pliku. Żeby go dodać, pobierz paczkę ze strony https://www.dafont.com/zai-olivetti-lettera-22-typewriter.font, włóż ją do folderu `look-source/` i uruchom `python3 tools/look/przygotuj.py look-source public/look` (wymaga Pythona z bibliotekami Pillow i numpy).
+Świeżo postawiona aplikacja pisze krojem Coslinum 52. Bardzo ładnie wypada również czcionka Olivetti Lettera 22, którą polecamy do prywatnego użytku. Jej pliku nie ma w repozytorium, więc pozycja pojawia się w polu „Czcionka” dopiero po dodaniu pliku. Żeby go dodać, pobierz paczkę ze strony https://www.dafont.com/zai-olivetti-lettera-22-typewriter.font, włóż ją do folderu `look-source/` i uruchom `python3 tools/look/przygotuj.py look-source public/look` (wymaga Pythona z bibliotekami Pillow i numpy).
 
 ## Coslinum 52
 

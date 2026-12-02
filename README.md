@@ -26,7 +26,7 @@ Typewriting Simulator is a small app that runs on your own computer and opens in
 
 - **Two modes.** Classic is a classic typewriter, on which you type forward only. Modern is modern writing and editing on the same paper, in the same type and with the same sound.
 - **The sound** comes from a recording of a real Olivetti Lettera 22, with the margin bell before the end of a line and the carriage return.
-- **The type** is Coslinum 52, a typeface made for this app from the impressions of a 1952 typescript. Five more typefaces wait in the settings.
+- **The type** is Coslinum 52, a typeface made for this app from the impressions of a 1952 typescript. Four more typefaces wait in the settings.
 - **Printing** gives a typescript, black on white, 30 lines to a page.
 - **Everything stays on your computer.** The app works without an account, without passwords and without an internet connection.
 
@@ -91,7 +91,7 @@ Out of the box the app creates nothing outside its own folder. To write into you
 ## Documentation
 
 - [`docs/GUIDE.md`](docs/GUIDE.md): how to use the app: the modes, folders and files, settings, printing and the protection of your text.
-- [`docs/KROJE.md`](docs/KROJE.md): the six typefaces, Coslinum 52 and how to add another one (in English and in Polish).
+- [`docs/KROJE.md`](docs/KROJE.md): the typefaces, Coslinum 52 and how to add another one (in English and in Polish).
 - [`docs/BUDOWA.md`](docs/BUDOWA.md): the files the app consists of, how to test it and what can be tuned (in Polish, like the comments in the code).
 - [`tools/kroj/POCHODZENIE.md`](tools/kroj/POCHODZENIE.md): the record of how Coslinum 52 was made, with sources, dates and checksums (in Polish).
 - [`public/look/ZRODLO.md`](public/look/ZRODLO.md) and [`public/sounds/ZRODLO.md`](public/sounds/ZRODLO.md): sources and licences of the look and of the sound (in Polish).
@@ -100,7 +100,7 @@ Out of the box the app creates nothing outside its own folder. To write into you
 
 - **Code:** MIT, see `LICENSE`.
 - **Coslinum 52 and Special Elite typefaces:** Apache 2.0. The licence texts and the notice lie next to the font files in `public/look/`. Five glyphs of Coslinum 52 (`? ! & @ $`) are adapted from Special Elite by Brian J. Bonislawsky (Astigmatic).
-- **Olivetti Lettera 22 typeface:** its author, Tomasz Skowroński, offers it free for personal use only, so the file is not part of this repository. `docs/KROJE.md` says how to add it.
+- **Olivetti Lettera 22 typeface:** it also looks very good on the sheet, and we recommend it for private use. Its author, Tomasz Skowroński, offers it free for personal use only, so the file is not part of this repository. `docs/KROJE.md` says how to add it.
 - **Sound:** a recording of an Olivetti Lettera 22 by keithpeter on Freesound, CC0.
 - **Paper:** “Paper 001” from ambientCG, CC0.
 - **Platen:** an adaptation of the photo “Particolare Olivetti Lettera 22” by Pava on Wikimedia Commons, CC BY-SA 3.0 IT. The file `public/look/walek.png` is under the same licence.

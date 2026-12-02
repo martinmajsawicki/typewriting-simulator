@@ -26,7 +26,7 @@ Typewriting Simulator to mała aplikacja, która działa na twoim komputerze i o
 
 - **Dwa tryby.** Classic to klasyczna maszyna, na której pisze się tylko do przodu. Modern to nowoczesne pisanie i poprawianie na tym samym papierze, tym samym krojem i z tym samym dźwiękiem.
 - **Dźwięk** pochodzi z nagrania prawdziwej Olivetti Lettera 22, razem z dzwonkiem przed końcem wiersza i powrotem karetki.
-- **Pismo** to Coslinum 52, krój zrobiony dla tej aplikacji z odbitek maszynopisu z 1952 roku. W ustawieniach czeka pięć innych krojów.
+- **Pismo** to Coslinum 52, krój zrobiony dla tej aplikacji z odbitek maszynopisu z 1952 roku. W ustawieniach czekają cztery inne kroje.
 - **Druk** daje maszynopis czarno na białym, po 30 wierszy na stronie.
 - **Wszystko zostaje na twoim komputerze.** Aplikacja działa bez konta, bez haseł i bez połączenia z internetem.
 
@@ -89,9 +89,9 @@ Bez ustawień aplikacja niczego nie zakłada poza własnym folderem. Żeby pisa�
 ## Dokumenty
 
 - [`docs/PRZEWODNIK.md`](docs/PRZEWODNIK.md): jak używać aplikacji, czyli tryby, foldery i pliki, ustawienia, druk i ochrona tekstu.
-- [`docs/KROJE.md`](docs/KROJE.md): sześć krojów pisma, opis kroju Coslinum 52 i dodawanie kolejnych.
+- [`docs/KROJE.md`](docs/KROJE.md): kroje pisma, opis kroju Coslinum 52 i dodawanie kolejnych.
 - [`docs/BUDOWA.md`](docs/BUDOWA.md): z jakich plików składa się aplikacja, jak ją sprawdzać i co da się w niej przestawić.
-- [`ODTWORZENIE.md`](ODTWORZENIE.md): postawienie aplikacji na innym komputerze, z układem folderów autora.
+- [`ODTWORZENIE.md`](ODTWORZENIE.md): postawienie aplikacji na innym komputerze.
 - [`tools/kroj/POCHODZENIE.md`](tools/kroj/POCHODZENIE.md): zapis powstawania kroju Coslinum 52, ze źródłami, datami i sumami kontrolnymi.
 - [`public/look/ZRODLO.md`](public/look/ZRODLO.md) i [`public/sounds/ZRODLO.md`](public/sounds/ZRODLO.md): pochodzenie i licencje wzorów wyglądu oraz dźwięku.
 
@@ -99,7 +99,7 @@ Bez ustawień aplikacja niczego nie zakłada poza własnym folderem. Żeby pisa�
 
 - **Kod:** licencja MIT, której treść zawiera plik `LICENSE`.
 - **Kroje Coslinum 52 i Special Elite:** licencja Apache 2.0. Teksty licencji i nota leżą obok plików czcionek w `public/look/`. Pięć znaków kroju Coslinum 52 (`? ! & @ $`) pochodzi z kroju Special Elite Briana J. Bonislawsky'ego (Astigmatic).
-- **Krój Olivetti Lettera 22:** autor, Tomasz Skowroński, udostępnia go za darmo tylko do użytku osobistego, więc pliku nie ma w repozytorium. Dodanie go opisuje `docs/KROJE.md`.
+- **Krój Olivetti Lettera 22:** bardzo ładnie wypada również ta czcionka, którą polecamy do prywatnego użytku. Jej autor, Tomasz Skowroński, udostępnia ją za darmo tylko do użytku osobistego, więc pliku nie ma w repozytorium. Dodanie go opisuje `docs/KROJE.md`.
 - **Dźwięk:** nagranie maszyny Olivetti Lettera 22, autor keithpeter, serwis Freesound, licencja CC0.
 - **Papier:** wzór „Paper 001” z serwisu ambientCG, licencja CC0.
 - **Wałek:** przeróbka zdjęcia „Particolare Olivetti Lettera 22”, autor Pava, Wikimedia Commons, licencja CC BY-SA 3.0 IT. Plik `public/look/walek.png` podlega tej samej licencji.

@@ -32,8 +32,13 @@ const BLOKADA_POWROTU = 480; // ms, przez które przy ręcznym powrocie karetki 
 const ZAPIS_PO = 1200;          // ms ciszy, po których tekst zapisuje się sam
 
 const CZCIONKI = {
-  // krój odwzorowujący czcionki Olivetti Lettera 22; jest węższy od Couriera, więc pismo wychodzi większe
-  olivetti: { rodzina: '"Olivetti Lettera 22", Courier, monospace', grubosc: 400, interlinia: 1.45, pliki: ['"Olivetti Lettera 22"'] },
+  // krój odwzorowujący czcionki Olivetti Lettera 22; jest węższy od Couriera, więc pismo wychodzi większe.
+  // Jego pliku nie ma w repozytorium (licencja tylko do użytku osobistego), więc pole „dodawany” sprawia,
+  // że pozycja pojawia się w ustawieniach dopiero u tego, kto sam włożył plik do public/look/.
+  olivetti: {
+    rodzina: '"Olivetti Lettera 22", Courier, monospace', grubosc: 400, interlinia: 1.45, pliki: ['"Olivetti Lettera 22"'],
+    dodawany: { nazwa: 'Olivetti Lettera 22', plik: 'look/olivetti-lettera-22.ttf' },
+  },
   // krój z odbitek maszynopisu z 1952 roku; trzy pliki to trzy odbicia każdego znaku, a wybiera je odmiana znaku
   // w styl.css. Krój ma wszystkie znaki z klawiatury i polskie litery, więc nie korzysta ze znaków innej czcionki.
   coslinum: {
@@ -346,6 +351,23 @@ function wymiarujPasek() {
 async function wczytajKroj(nazwa) {
   const pliki = (CZCIONKI[nazwa] || CZCIONKI[DOMYSLNA_CZCIONKA]).pliki || [];
   await Promise.all(pliki.map((k) => document.fonts.load(`30px ${k}`).catch(() => { /* zostaje krój zastępczy */ })));
+}
+
+// Krój dodawany samodzielnie trafia na listę w ustawieniach tylko wtedy, gdy jego plik leży w public/look/.
+// Bez pliku pozycja znika z listy krojów, więc zapamiętany wybór wraca przy starcie do kroju domyślnego.
+async function dodajKrojeDodawane() {
+  for (const [nazwa, c] of Object.entries(CZCIONKI)) {
+    if (!c.dodawany) continue;
+    // o plik pyta się serwer, więc odpowiedź nie zależy od tego, jak przeglądarka zgłasza stan czcionek
+    const jest = await fetch(c.dodawany.plik, { method: 'HEAD' }).then((o) => o.ok).catch(() => false);
+    if (!jest) { delete CZCIONKI[nazwa]; continue; }
+    if (el.czcionka.querySelector(`option[value="${nazwa}"]`)) continue;
+    const pozycja = document.createElement('option');
+    pozycja.value = nazwa;
+    pozycja.textContent = c.dodawany.nazwa;
+    // tuż pod krojem domyślnym, który stoi na liście pierwszy
+    el.czcionka.insertBefore(pozycja, el.czcionka.options[1] || null);
+  }
 }
 
 function wymiaruj() {
@@ -1471,6 +1493,9 @@ async function start() {
   // język jest znany od razu, więc napisy trafiają na stronę przed pierwszym czekaniem
   ustalJezyk(ustawienia.jezyk);
   tlumaczStrone();
+  // lista krojów jest pełna dopiero po sprawdzeniu, czy krój dodawany samodzielnie ma swój plik
+  await dodajKrojeDodawane();
+  if (!CZCIONKI[ustawienia.czcionka]) ustawienia.czcionka = DOMYSLNA_CZCIONKA;
   // wymiary kartki liczą się z szerokości znaku, więc krój musi być wczytany przed pomiarem
   await wczytajKroj(ustawienia.czcionka);
   wymiaruj();
