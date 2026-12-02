@@ -93,7 +93,7 @@ Nagłówek i stopkę z datą i adresem strony dodaje przeglądarka. Wyłącza si
 
 - **Ikona na macOS.** Jej zbudowanie opisuje README. Serwer uruchomiony z ikony działa w tle do wylogowania. Kolejne uruchomienie ikony korzysta z działającego serwera, a po zmianie kodu samo go wymienia. Ikona pamięta ścieżkę folderu aplikacji, więc po przeniesieniu folderu trzeba ją zbudować ponownie.
 - **Plik `Typewriting Simulator.command` na macOS.** Dwuklik w Finderze otwiera okno terminala z serwerem i aplikację w przeglądarce. Zamknięcie okna terminala kończy pracę serwera, a tekst zapisany do tej chwili zostaje w pliku. Tego pliku nie da się uruchomić ze Spotlighta.
-- **Polecenie w terminalu**, na każdym systemie: `node server.js --okno`.
-- **Od razu w wybranym folderze:** `node server.js --okno --folder ~/Documents/jakis-temat` otwiera czystą kartkę w podanym folderze.
+- **Polecenie w terminalu**, na każdym systemie: `node server.js --window`.
+- **Od razu w wybranym folderze:** `node server.js --window --folder ~/Documents/jakis-temat` otwiera czystą kartkę w podanym folderze.
 
 Przeglądarkę wskazuje pole `przegladarka` w pliku `konfiguracja.json`. Wartość `"Safari"` (albo nazwa innego programu) otwiera aplikację w tym programie, pusta wartość otwiera domyślną przeglądarkę systemu, a `"chrome-okno"` otwiera osobne okno Chrome bez pasków. W Safari własne okno z ikoną w Docku daje polecenie „Dodaj do Docka” z menu „Plik”.

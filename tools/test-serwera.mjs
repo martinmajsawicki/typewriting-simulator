@@ -15,8 +15,10 @@ const ADRES = `http://localhost:${PORT}`;
 const korzen = fs.mkdtempSync(path.join(os.tmpdir(), 'maszynopis-proba-'));
 for (const f of ['szuflada', 'projekt-a', 'projekt-b']) fs.mkdirSync(path.join(korzen, f));
 
+// Pierwsze uruchomienie podaje parametry po angielsku, a drugie (niżej, „jutro”) dawnymi polskimi
+// nazwami, więc próby sprawdzają obie pisownie.
 const serwer = spawn(process.execPath, [path.join(KAT, 'server.js'), '--port', String(PORT), '--root', korzen,
-  '--teksty', path.join(korzen, 'szuflada'), '--stan', path.join(korzen, 'stan.json'), '--jezyk', 'en'], { stdio: 'ignore' });
+  '--texts', path.join(korzen, 'szuflada'), '--state', path.join(korzen, 'stan.json'), '--language', 'en'], { stdio: 'ignore' });
 
 const wyslij = async (sciezka, cialo) => {
   const r = await fetch(`${ADRES}${sciezka}`, cialo

@@ -37,7 +37,7 @@ Potrzebujesz [Node.js](https://nodejs.org) w wersji 18 lub nowszej i współczes
 ```bash
 git clone https://github.com/martinmajsawicki/typewriting-simulator.git
 cd typewriting-simulator
-node server.js --okno
+node server.js --window
 ```
 
 Kto nie używa Gita, pobiera kod przyciskiem „Code”, a potem „Download ZIP” na stronie repozytorium, rozpakowuje go i uruchamia trzecie polecenie w rozpakowanym folderze.
@@ -52,7 +52,7 @@ Repozytorium można dać swojemu asystentowi AI i to jest całkiem dobry sposób
 Zainstaluj na tym komputerze aplikację Typewriting Simulator z repozytorium
 https://github.com/martinmajsawicki/typewriting-simulator. Najpierw przeczytaj
 README.pl.md. Sprawdź, czy jest Node.js w wersji 18 lub nowszej, pobierz
-repozytorium, uruchom „node server.js --okno” i potwierdź, że strona
+repozytorium, uruchom „node server.js --window” i potwierdź, że strona
 http://localhost:4750 pokazuje kartkę. Na macOS zbuduj też ikonę poleceniem
 tools/zbuduj-aplikacje.sh. Potem zapytaj mnie, w jakim folderze trzymam
 swoje teksty, i wpisz go do pliku konfiguracja.json. Na koniec powiedz mi,

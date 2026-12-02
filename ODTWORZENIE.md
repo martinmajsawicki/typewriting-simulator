@@ -14,7 +14,7 @@ Ten plik opisuje, jak postawić aplikację od zera na innym sprzęcie, także sp
 2. Skopiuj `konfiguracja.przyklad.json` pod nazwą `konfiguracja.json` i wpisz własne foldery. Pole `root` wskazuje folder główny, wewnątrz którego wybiera się foldery projektów, a pole `folderTekstow` szufladę na teksty bez projektu (musi leżeć w folderze głównym). Ścieżka może być pełna, liczona od folderu aplikacji albo zaczynać się od `~/`. Bez pliku ustawień aplikacja pisze do folderu `texts/` obok kodu.
 3. Uruchom aplikację:
    - macOS: polecenie `tools/zbuduj-aplikacje.sh` buduje ikonę `~/Applications/Typewriting Simulator.app`, którą potem uruchamia się jak każdy program. Aplikacja dostaje ikonę z pliku `public/look/ikona.png`. Ikona pamięta ścieżkę folderu aplikacji, więc po przeniesieniu folderu trzeba ją zbudować ponownie. Zamiast ikony działa też dwuklik pliku `Typewriting Simulator.command` w Finderze; jeżeli system nie pozwala go uruchomić, nadaj mu prawo wykonywania poleceniem `chmod +x "Typewriting Simulator.command"`.
-   - Windows i Linux: w terminalu, w folderze aplikacji, polecenie `node server.js --okno`.
+   - Windows i Linux: w terminalu, w folderze aplikacji, polecenie `node server.js --window`.
 4. Aplikacja otwiera się pod adresem `http://localhost:4750`. Port zmienia pole `port` w `konfiguracja.json`.
 
 ## Rzeczy zależne od systemu

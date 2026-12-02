@@ -38,7 +38,7 @@ TEKST
   fi
   mkdir -p "$(dirname "$WYJSCIE")"
   print -r -- "{\"folder\":\"$FOLDER\",\"ostatnieFoldery\":[\"$FOLDER\"],\"teksty\":[],\"ostatni\":{\"folder\":\"$FOLDER\",\"nazwa\":\"$NAZWA\"}}" > "$T/stan.json"
-  ( cd "$APP" && exec node server.js --port 4756 --root "$T" --teksty "$T/$FOLDER" --stan "$T/stan.json" > "$T/serwer.log" 2>&1 ) &
+  ( cd "$APP" && exec node server.js --port 4756 --root "$T" --texts "$T/$FOLDER" --state "$T/stan.json" > "$T/serwer.log" 2>&1 ) &
   local SERWER=$!
   sleep 1.5
   "$CHROME" --headless=new --disable-gpu --no-first-run --no-default-browser-check --hide-scrollbars \

@@ -37,14 +37,14 @@ You need [Node.js](https://nodejs.org) 18 or newer and a current browser. There 
 ```bash
 git clone https://github.com/martinmajsawicki/typewriting-simulator.git
 cd typewriting-simulator
-node server.js --okno
+node server.js --window
 ```
 
 Without Git, use the *Code* button and then *Download ZIP* on the repository page, unpack the archive and run the third command in the unpacked folder.
 
 The command starts a local server at `http://localhost:4750` and opens the app in the browser. You see a sheet of paper above a typewriter platen. After the first few words, a file with your text appears in the `texts/` folder next to the code.
 
-The interface is in English. File names, most configuration keys and comments in the code are in Polish, because the app began as the author's private tool. `--okno` means “open a window”.
+The interface and the command-line options are in English. File names, most configuration keys and comments in the code are in Polish, because the app began as the author's private tool.
 
 ### Installing with an AI assistant
 
@@ -54,7 +54,7 @@ You can simply hand this repository to your AI assistant, and it is quite a good
 Install the Typewriting Simulator app on this computer from the repository
 https://github.com/martinmajsawicki/typewriting-simulator. Read README.md
 first. Check that Node.js 18 or newer is installed, get the repository,
-run "node server.js --okno" and confirm that http://localhost:4750 shows
+run "node server.js --window" and confirm that http://localhost:4750 shows
 a sheet of paper. On macOS, also build the app icon with
 tools/zbuduj-aplikacje.sh. Then ask me which folder I keep my writing in
 and put it into konfiguracja.json. Finally, tell me how to start the app

@@ -4,7 +4,7 @@
 # kartkę w tym folderze.
 #
 # Użycie:   tools/zbuduj-aplikacje.sh [gdzie] [dodatkowe parametry serwera]
-# Domyślnie: ~/Applications/Typewriting Simulator.app, serwer z parametrem --okno
+# Domyślnie: ~/Applications/Typewriting Simulator.app, serwer z parametrem --window
 #
 # Ikona powstaje w ~/Applications, poza folderem z kodem aplikacji.
 # Wymaga macOS (polecenie osacompile jest częścią systemu) i Node.js.
@@ -14,10 +14,10 @@ set -e
 powiedz() { if [[ "${LC_ALL:-${LANG:-$(defaults read -g AppleLocale 2>/dev/null)}}" == pl* ]]; then echo "$1"; else echo "$2"; fi; }
 FOLDER_APLIKACJI="$(cd "$(dirname "$0")/.." && pwd)"
 CEL="${1:-$HOME/Applications/Typewriting Simulator.app}"
-DODATKI="${2:---okno}"
+DODATKI="${2:---window}"
 
 if ! command -v osacompile >/dev/null 2>&1; then
-  powiedz "Ten skrypt działa tylko na macOS. Na innym systemie uruchamiaj: node server.js --okno" "This script works only on macOS. On another system run: node server.js --okno"
+  powiedz "Ten skrypt działa tylko na macOS. Na innym systemie uruchamiaj: node server.js --window" "This script works only on macOS. On another system run: node server.js --window"
   exit 1
 fi
 

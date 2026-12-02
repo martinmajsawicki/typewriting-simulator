@@ -6,7 +6,7 @@
   "description": "Pisanie tekstów .md w widoku maszyny do pisania",
   "type": "module",
   "scripts": {
-    "start": "node server.js --okno",
+    "start": "node server.js --window",
     "serwer": "node server.js",
     "test": "node tools/test-modelu.mjs && node tools/test-jezyka.mjs && node tools/test-serwera.mjs"
   },

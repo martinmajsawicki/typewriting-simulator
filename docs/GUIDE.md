@@ -93,7 +93,7 @@ The header and footer with the date and the page address are added by the browse
 
 - **The app icon on macOS.** The README says how to build it. A server started from the icon runs in the background until you log out. Opening the icon again uses the running server, and after a change in the code it replaces the server by itself. The icon remembers the path of the app folder, so build it again after moving the folder.
 - **The file `Typewriting Simulator.command` on macOS.** A double click in Finder opens a terminal window with the server and the app in the browser. Closing the terminal window stops the server, and the text saved up to that moment stays in its file. Spotlight cannot start this file.
-- **A command in the terminal**, on any system: `node server.js --okno`.
-- **Straight into a chosen folder:** `node server.js --okno --folder ~/Documents/some-topic` opens a clean sheet in that folder.
+- **A command in the terminal**, on any system: `node server.js --window`.
+- **Straight into a chosen folder:** `node server.js --window --folder ~/Documents/some-topic` opens a clean sheet in that folder.
 
 The browser is set by the `przegladarka` key in `konfiguracja.json`. The value `"Safari"` (or the name of another program) opens the app in that program, an empty value opens the system default browser, and `"chrome-okno"` opens a separate Chrome window without toolbars. In Safari, *Add to Dock* in the *File* menu gives the app its own window with an icon in the Dock.

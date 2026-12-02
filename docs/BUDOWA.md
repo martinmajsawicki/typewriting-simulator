@@ -34,10 +34,10 @@ Wszystkie trzy próby naraz uruchamia `npm test`.
 - `node tools/test-serwera.mjs` sprawdza serwer na folderze tymczasowym: zakładanie, zapis i przenoszenie tekstu.
 - `node tools/test-jezyka.mjs` sprawdza słownik: obie wersje każdego napisu, klucze użyte w kodzie i to, czy wszystkie napisy strony pochodzą ze słownika.
 
-Do prób bez dotykania prawdziwych tekstów serwer przyjmuje inny folder główny, inną szufladę, inny plik pamięci i inny port (`--root`, `--teksty`, `--stan`, `--port`). Samo `--teksty` daje pracę w jednym folderze:
+Do prób bez dotykania prawdziwych tekstów serwer przyjmuje inny folder główny, inną szufladę, inny plik pamięci i inny port (`--root`, `--texts`, `--state`, `--port`). Samo `--texts` daje pracę w jednym folderze:
 
 ```bash
-node server.js --port 4751 --teksty /sciezka/do/folderu/probnego
+node server.js --port 4751 --texts /sciezka/do/folderu/probnego
 ```
 
 Strona otwarta z dopiskiem `?diagnoza` w adresie sama wpisuje próbny tekst bez dźwięku, sprawdza próbki, czcionkę, układ kartki i zapis, a raport wypisuje w oknie serwera. Tak sprawdza się aplikację w przeglądarce, której nie da się obsłużyć z zewnątrz, na przykład w Safari. Zmienna środowiskowa `MASZYNOPIS_DZIEN` podstawia serwerowi inną datę i służy tylko do prób licznika słów dnia.
@@ -63,7 +63,7 @@ Dźwięku wyliczanego w kodzie aplikacja nie używa. Dwie takie wersje brzmiały
 
 ## Język
 
-Strona bierze język z przeglądarki albo z pola „Język / Language” w ustawieniach. Dopisek `?jezyk=en` albo `?jezyk=pl` w adresie wymusza język na jedno otwarcie. Komunikaty serwera w oknie terminala idą za językiem systemu, a parametr `--jezyk pl` albo pole `"jezyk": "pl"` w `konfiguracja.json` ustawia go na stałe.
+Strona bierze język z przeglądarki albo z pola „Język / Language” w ustawieniach. Dopisek `?jezyk=en` albo `?jezyk=pl` w adresie wymusza język na jedno otwarcie. Komunikaty serwera w oknie terminala idą za językiem systemu, a parametr `--language pl` albo pole `"jezyk": "pl"` w `konfiguracja.json` ustawia go na stałe.
 
 ## Pamięć i wersje
 
