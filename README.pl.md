@@ -2,7 +2,7 @@
 
 # Typewriting Simulator
 
-> Symulacja maszyny do pisania. Papier, tusz i dźwięk prawdziwej maszyny pomagają skupić się na tekście.
+> Aplikacja do pisania, która wygląda i działa jak maszyna do pisania, tylko że na ekranie. Wymusza wolniejsze pisanie z namysłem oraz wspomaga koncentrację. Czcionki wyglądają klasycznie i masz wrażenie pisania starą maszyną na ładnym papierze, co daje przyjemność z komponowania tekstu.
 
 **Po polsku** · [English](README.md)
 

@@ -2,7 +2,7 @@
 
 # Typewriting Simulator
 
-> A typewriter simulation for writing. Paper, ink and the sound of a real typewriter help you focus on the text.
+> A writing app that looks and works like a typewriter, only on your screen. Its productive friction makes you write more slowly and deliberately, and helps you concentrate. Classic typefaces and the feel of an old machine on good paper make composing a text a pleasure.
 
 **English** · [Po polsku](README.pl.md)
 
