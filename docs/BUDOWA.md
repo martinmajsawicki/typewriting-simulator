@@ -42,7 +42,7 @@ node server.js --port 4751 --texts /sciezka/do/folderu/probnego
 
 Strona otwarta z dopiskiem `?diagnoza` w adresie sama wpisuje próbny tekst bez dźwięku, sprawdza próbki, czcionkę, układ kartki i zapis, a raport wypisuje w oknie serwera. Tak sprawdza się aplikację w przeglądarce, której nie da się obsłużyć z zewnątrz, na przykład w Safari. Zmienna środowiskowa `MASZYNOPIS_DZIEN` podstawia serwerowi inną datę i służy tylko do prób licznika słów dnia.
 
-Serwer uruchomiony z ikony zapisuje swój dziennik w `~/Library/Logs/Maszynopis/serwer.log`.
+Serwer uruchomiony z ikony zapisuje swój dziennik w `~/Library/Logs/Typewriting Simulator/server.log`.
 
 ## Co da się przestawić
 

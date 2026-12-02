@@ -43,9 +43,9 @@ on uruchom(folderProjektu)
 	end try
 	-- Serwer startuje w osobnej powłoce z wyjściem do dziennika. Bez tego ikona czekałaby
 	-- na zakończenie serwera i wisiała w Docku.
-	set polecenie to przygotowanie & "mkdir -p \"\$HOME/Library/Logs/Maszynopis\"; cd " & quoted form of folderAplikacji & " && (nohup node server.js " & dodatki
+	set polecenie to przygotowanie & "mkdir -p \"\$HOME/Library/Logs/Typewriting Simulator\"; cd " & quoted form of folderAplikacji & " && (nohup node server.js " & dodatki
 	if folderProjektu is not "" then set polecenie to polecenie & " --folder " & quoted form of folderProjektu
-	set polecenie to polecenie & " >> \"\$HOME/Library/Logs/Maszynopis/serwer.log\" 2>&1 < /dev/null &)"
+	set polecenie to polecenie & " >> \"\$HOME/Library/Logs/Typewriting Simulator/server.log\" 2>&1 < /dev/null &)"
 	try
 		do shell script polecenie
 	on error komunikat
@@ -102,4 +102,4 @@ if [ -f "$IKONA" ] && command -v iconutil >/dev/null 2>&1; then
 fi
 powiedz "Zbudowano: $CEL" "Built:   $CEL"
 powiedz "Serwer:    $FOLDER_APLIKACJI/server.js $DODATKI" "Server:  $FOLDER_APLIKACJI/server.js $DODATKI"
-powiedz "Dziennik:  ~/Library/Logs/Maszynopis/serwer.log" "Log:     ~/Library/Logs/Maszynopis/serwer.log"
+powiedz "Dziennik:  ~/Library/Logs/Typewriting Simulator/server.log" "Log:     ~/Library/Logs/Typewriting Simulator/server.log"
